@@ -4,100 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>SwishDM × BEDGEAR | Digital PR Strategy Brief</title>
+<title>SwishDM × BEDGEAR | Digital PR Concept Brief</title>
 <link rel="icon" href="https://madebyswishdm.com/ai-view/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #010D68;
-    --navy-deep: #01094A;
+    --navy-deep: #010948;
     --blue: #0668FC;
-    --blue-dark: #0450C4;
+    --blue-dark: #044FBF;
     --orange: #C84300;
-    --orange-hover: #A93700;
+    --orange-hover: #A63600;
     --orange-bright: #FC5B06;
     --paper: #FFFFFF;
     --tint: #F4F6FA;
-    --ink: #11183A;
-    --muted: #465070;
-    --line: rgba(1, 13, 104, 0.13);
-    --line-strong: rgba(1, 13, 104, 0.24);
-    --r: 8px;
+    --ink: #0F1736;
+    --muted: #4C5675;
+    --line: rgba(1, 13, 104, 0.12);
+    --line-strong: rgba(1, 13, 104, 0.22);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--ink);
     background: var(--paper);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   img { max-width: 100%; display: block; }
   a { color: var(--blue-dark); }
+  p { margin: 0; }
   .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
   h1, h2, h3 {
     font-family: Oswald, sans-serif;
     margin: 0;
     letter-spacing: -0.01em;
     color: var(--navy);
   }
-  h1 { font-size: clamp(38px, 4.8vw, 62px); line-height: 1.04; font-weight: 700; }
-  h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; font-weight: 600; }
+  h1 { font-size: clamp(42px, 5.4vw, 68px); line-height: 1.02; font-weight: 700; }
+  h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 600; }
   h3 { font-size: 22px; line-height: 1.2; font-weight: 600; }
-  p { margin: 0; }
-  .lead { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 64ch; margin-top: 14px; }
 
-  /* Masthead & Solid Agency Hero (zero glow orbs, zero grid mesh, zero border beams) */
-  .hero-band {
-    background: var(--navy);
-    color: #FFFFFF;
-    padding-bottom: 64px;
+  /* Subtle editorial scroll reveal (progressive: only hides when JS enables it) */
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
   }
-  .masthead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  .js-reveal .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
   }
-  .brand-lockup {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .brand-lockup .x-sep {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 18px;
-    font-weight: 700;
-  }
-  .client-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .client-mark img { width: 18px; height: 18px; object-fit: contain; filter: brightness(0) invert(1); }
-  .mast-actions { display: flex; align-items: center; gap: 18px; }
-  .mast-meta { font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+
+  /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 13px 24px;
+    padding: 14px 26px;
     border-radius: 6px;
     background: var(--orange);
     color: #FFFFFF;
@@ -109,183 +83,413 @@
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: background 0.18s ease;
+    transition: transform 0.2s var(--ease), background 0.2s ease;
   }
-  .btn:hover { background: var(--orange-hover); }
+  .btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
   .btn.sm { padding: 10px 18px; font-size: 14px; }
   .btn.ghost {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.42);
     color: #FFFFFF;
   }
   .btn.ghost:hover { background: rgba(255, 255, 255, 0.1); }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: 48px;
-    align-items: center;
-    padding-top: 52px;
-  }
-  .hero-kicker {
-    font-size: 14px;
-    font-weight: 700;
-    color: #FFB085;
-    margin-bottom: 14px;
-  }
-  .hero-band h1 { color: #FFFFFF; }
-  .hero-sub {
-    font-size: 18px;
-    line-height: 1.58;
-    color: rgba(255, 255, 255, 0.88);
-    margin-top: 20px;
-    max-width: 54ch;
-  }
-  .hero-cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    margin-top: 28px;
-  }
-  .hero-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 36px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-  }
-  .hero-metrics strong {
-    display: block;
-    font-family: Oswald, sans-serif;
-    font-size: 30px;
-    line-height: 1.05;
+  /* =========================================================
+     1. EDITORIAL HERO (SwishDM Navy + Live Magazine Feature)
+     ========================================================= */
+  .hero {
+    background: var(--navy);
     color: #FFFFFF;
   }
-  .hero-metrics span {
-    display: block;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.8);
-    margin-top: 4px;
-  }
-
-  /* Editorial Concept Mockup (clean flat editorial sheet — zero neon border beam) */
-  .editorial-sheet {
-    background: #FFFFFF;
-    color: var(--ink);
-    border-radius: var(--r);
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-  }
-  .sheet-head {
+  .masthead {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 18px;
-    background: var(--tint);
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    flex-wrap: wrap;
+  }
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .lockup .sep { color: rgba(255, 255, 255, 0.5); font-weight: 700; font-size: 18px; }
+  .client-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .client-chip img { height: 18px; width: auto; max-width: 110px; object-fit: contain; filter: brightness(0) invert(1); }
+  .mast-right { display: flex; align-items: center; gap: 18px; }
+  .mast-note { font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+
+  .hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 52px;
+    align-items: center;
+    padding: 58px 0 54px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFB38A;
+    margin-bottom: 16px;
+  }
+  .hero h1 { color: #FFFFFF; }
+  .hero-lead {
+    font-size: 19px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 20px;
+    max-width: 48ch;
+  }
+  .hero-rule {
+    margin-top: 18px;
+    font-size: 15px;
+    color: #FFB38A;
+    font-weight: 700;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  /* Hero Magazine Feature Card (looks like a real editorial publication) */
+  .mag-card {
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: transform 0.35s var(--ease);
+  }
+  .mag-card:hover { transform: translateY(-3px); }
+  .mag-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 20px;
+    background: #FAFBFD;
     border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .mag-bar .badge { color: var(--orange); }
+  .mag-img-wrap { position: relative; height: 210px; overflow: hidden; }
+  .mag-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .mag-card:hover .mag-img-wrap img { transform: scale(1.03); }
+  .mag-body { padding: 22px 24px 24px; }
+  .mag-desk {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+  }
+  .mag-headline {
+    font-family: Newsreader, Georgia, serif;
+    font-size: 25px;
+    line-height: 1.32;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .mag-quote {
+    padding: 14px 16px;
+    background: var(--tint);
+    border-radius: 6px;
+    font-family: Newsreader, Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .mag-credit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
     font-size: 13px;
     font-weight: 700;
     color: var(--navy);
   }
-  .sheet-tag {
+  .mag-link-pill {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #EBF2FF;
+    color: var(--blue-dark);
     font-size: 12px;
     font-weight: 700;
-    color: var(--orange);
+  }
+
+  /* Crisp Editorial Outlet Strip */
+  .outlet-band {
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 18px 0;
+  }
+  .outlet-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+  .outlet-item {
+    font-family: Oswald, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.78);
+    white-space: nowrap;
   }
-  .sheet-photo {
-    width: 100%;
-    height: 215px;
-    object-fit: cover;
-  }
-  .sheet-body { padding: 22px 24px 24px; }
-  .sheet-pub {
+
+  /* Section Spacing */
+  .sec { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  .sec.alt { background: var(--tint); }
+  .sec-head { max-width: 680px; margin-bottom: 42px; }
+  .sec-kicker {
     font-size: 13px;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  .sec-sub {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* =========================================================
+     2. INTERACTIVE NEWSROOM PITCH STUDIO (1 Rich Story at a Time)
+     ========================================================= */
+  .studio {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .pitch-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pitch-tab {
+    text-align: left;
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease);
+    font-family: Lato, sans-serif;
+  }
+  .pitch-tab:hover { border-color: var(--navy); transform: translateX(3px); }
+  .pitch-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+    transform: translateX(4px);
+  }
+  .pitch-tab-type {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 5px;
+  }
+  .pitch-tab.active .pitch-tab-type { color: #FFB38A; }
+  .pitch-tab-title {
+    display: block;
+    font-family: Oswald, sans-serif;
+    font-size: 21px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .pitch-tab.active .pitch-tab-title { color: #FFFFFF; }
+  .pitch-tab-hint {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .pitch-tab.active .pitch-tab-hint { color: rgba(255, 255, 255, 0.8); }
+
+  /* Live Editorial Article Stage */
+  .article-stage {
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: opacity 0.25s ease, transform 0.25s var(--ease);
+  }
+  .article-stage.swapping { opacity: 0.35; transform: translateY(6px); }
+  .article-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--tint);
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .article-masthead {
+    font-family: Newsreader, Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .article-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+  .article-content { padding: 30px 32px; }
+  .article-h {
+    font-family: Newsreader, Georgia, serif;
+    font-size: clamp(24px, 2.8vw, 32px);
+    line-height: 1.24;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .article-dek {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .quote-highlight {
+    background: #F4F7FF;
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .quote-highlight-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--blue-dark);
     margin-bottom: 8px;
   }
-  .sheet-body .sheet-title {
-    font-family: Oswald, sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--navy);
-    margin-bottom: 10px;
-  }
-  .sheet-body p {
-    font-size: 15px;
+  .quote-highlight blockquote {
+    margin: 0;
+    font-family: Newsreader, Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
     line-height: 1.55;
-    color: var(--muted);
-  }
-  .sheet-credit {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
     color: var(--ink);
-    font-weight: 700;
   }
-
-  /* Section cadence: clean white vs crisp cool tint */
-  .sec { padding: 76px 0; border-bottom: 1px solid var(--line); }
-  .sec.alt { background: var(--tint); }
-  .sec-head { margin-bottom: 34px; }
-  .sec-note {
+  .quote-highlight-attr {
+    margin-top: 12px;
     font-size: 14px;
     font-weight: 700;
-    color: var(--orange);
-    margin-bottom: 10px;
+    color: var(--navy);
+  }
+  .article-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .desk-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .desk-pill {
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--tint);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .email-toggle {
+    background: none;
+    border: 1px solid var(--blue-dark);
+    color: var(--blue-dark);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: Lato, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .email-toggle:hover, .email-toggle[aria-expanded="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .pitch-email-panel {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 20px;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+  .pitch-email-panel.open { display: block; animation: fadeSlide 0.3s var(--ease); }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Explicit Scope Table: Digital PR vs Promotional PR */
-  .scope-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r);
-    overflow: hidden;
-  }
-  .scope-table th {
-    text-align: left;
-    padding: 16px 22px;
-    font-family: Oswald, sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .scope-table th.yes { background: var(--navy); color: #FFFFFF; }
-  .scope-table th.no { background: var(--tint); color: var(--ink); border-left: 1px solid var(--line-strong); }
-  .scope-table td {
-    vertical-align: top;
-    padding: 16px 22px;
-    font-size: 15px;
-    line-height: 1.55;
-    border-bottom: 1px solid var(--line);
-    width: 50%;
-  }
-  .scope-table td + td { border-left: 1px solid var(--line); color: var(--muted); }
-  .scope-table tr:last-child td { border-bottom: none; }
-  .scope-table strong { color: var(--navy); }
-
-  /* Verified Live Editorial Stories Table (flat Swiss editorial rows, zero nested cards) */
-  .gap-list {
-    border-top: 2px solid var(--navy);
-    background: #FFFFFF;
-  }
-  .gap-row {
+  /* =========================================================
+     3. LIVE EDITORIAL DESK GAPS (Airy Broadsheet Rows)
+     ========================================================= */
+  .broadsheet { border-top: 2px solid var(--navy); }
+  .bs-row {
     display: grid;
-    grid-template-columns: 190px minmax(0, 1fr) 260px;
+    grid-template-columns: 185px minmax(0, 1fr) 265px;
     gap: 24px;
-    align-items: start;
-    padding: 22px 20px;
+    align-items: center;
+    padding: 22px 12px;
     border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease, transform 0.2s var(--ease);
   }
-  .gap-outlet {
+  .bs-row:hover { background: #FFFFFF; transform: translateX(6px); }
+  .bs-outlet {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -293,843 +497,616 @@
     font-size: 15px;
     color: var(--navy);
   }
-  .gap-outlet img { width: 20px; height: 20px; border-radius: 3px; flex-shrink: 0; }
-  .gap-status {
-    display: inline-block;
-    margin-top: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--orange);
-  }
-  .gap-article h3 { font-size: 20px; line-height: 1.32; margin-bottom: 6px; }
-  .gap-article h3 a { color: var(--navy); text-decoration: none; }
-  .gap-article h3 a:hover { color: var(--blue-dark); text-decoration: underline; }
-  .gap-article p { font-size: 15px; color: var(--muted); }
-  .gap-pitch {
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--ink);
-    padding: 12px 14px;
-    background: var(--tint);
-    border-radius: 6px;
-  }
-  .gap-pitch strong { display: block; color: var(--navy); margin-bottom: 4px; font-size: 13px; }
-
-  /* 3 Pure Expert-Led Story Concepts (no product placement!) */
-  .pitch-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .pitch-item {
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .pitch-top {
-    padding: 14px 20px;
-    background: var(--tint);
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .pitch-top span { color: var(--orange); }
-  .pitch-body {
-    padding: 22px 20px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .pitch-body h3 { font-size: 22px; line-height: 1.18; }
-  .pitch-body p { font-size: 15px; color: var(--muted); }
-  .pitch-meta {
-    font-size: 14px;
-    color: var(--ink);
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    margin-top: auto;
-  }
-  .pitch-meta strong { color: var(--navy); }
-  .pitch-drawer {
-    border-top: 1px solid var(--line);
-    padding: 14px 20px;
-    background: #FAFBFD;
-  }
-  .pitch-drawer summary {
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--blue-dark);
-  }
-  .pitch-email {
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink);
-    white-space: pre-line;
-  }
-
-  /* Interactive Storefront Trust Preview (Drag-to-Compare) */
-  .sku-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .sku-tab {
-    padding: 10px 18px;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    background: #FFFFFF;
-    color: var(--navy);
-    font-family: Oswald, sans-serif;
-    font-size: 15px;
+  .bs-outlet img { width: 20px; height: 20px; border-radius: 4px; }
+  .bs-headline {
+    font-family: Newsreader, Georgia, serif;
+    font-size: 20px;
+    line-height: 1.3;
     font-weight: 600;
-    cursor: pointer;
   }
-  .sku-tab.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-  .compare-stage {
-    position: relative;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r);
-    overflow: hidden;
-    background: #FFFFFF;
-    height: 490px;
-    user-select: none;
-  }
-  .compare-layer {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-  .compare-layer img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-  }
-  .compare-after { clip-path: inset(0 0 0 50%); }
-  .press-strip-overlay {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    right: 18px;
-    background: rgba(1, 13, 104, 0.95);
-    color: #FFFFFF;
-    padding: 14px 20px;
-    border-radius: 6px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .press-strip-overlay .lbl {
-    font-size: 13px;
-    font-weight: 700;
-    color: #FFB085;
-  }
-  .press-logos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    font-family: Oswald, sans-serif;
-    font-size: 16px;
-    letter-spacing: 0.03em;
-    color: #FFFFFF;
-  }
-  .quote-callout-overlay {
-    position: absolute;
-    bottom: 18px;
-    right: 18px;
-    max-width: 400px;
-    background: #FFFFFF;
-    color: var(--ink);
-    padding: 16px 20px;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(1, 13, 104, 0.14);
-  }
-  .quote-callout-overlay strong { display: block; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
-  .quote-callout-overlay p { font-size: 14px; color: var(--muted); line-height: 1.45; }
-  .compare-badge {
-    position: absolute;
-    bottom: 18px;
-    left: 18px;
-    background: var(--navy);
-    color: #FFFFFF;
-    padding: 7px 12px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .compare-divider {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 3px;
-    background: var(--orange-bright);
-    cursor: ew-resize;
-    z-index: 6;
-  }
-  .compare-knob {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: #FFFFFF;
-    border: 2px solid #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 700;
-  }
-  .compare-range {
-    width: 100%;
-    margin-top: 14px;
-    accent-color: var(--navy);
-  }
-
-  /* Built-In AI Search Bonus (ChatGPT Simulator) */
-  .sim-grid {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-  }
-  .sim-prompts { display: flex; flex-direction: column; gap: 10px; }
-  .sim-btn {
-    text-align: left;
-    padding: 16px 18px;
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: Lato, sans-serif;
-    font-size: 15px;
-    color: var(--ink);
+  .bs-headline a { color: var(--ink); text-decoration: none; }
+  .bs-headline a:hover { color: var(--blue-dark); text-decoration: underline; }
+  .bs-fit {
+    font-size: 14px;
+    color: var(--muted);
     line-height: 1.45;
   }
-  .sim-btn.active {
-    background: var(--navy);
-    color: #FFFFFF;
-    border-color: var(--navy);
-    font-weight: 700;
+  .bs-fit strong { color: var(--orange); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+
+  /* =========================================================
+     4. ONE ARTICLE, THREE WINS (Interactive Visual Switcher)
+     ========================================================= */
+  .win-nav {
+    display: inline-flex;
+    gap: 8px;
+    padding: 6px;
+    background: var(--tint);
+    border-radius: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
   }
-  .sim-window {
+  .win-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-family: Oswald, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .win-btn.active { background: var(--navy); color: #FFFFFF; }
+
+  .win-panel { display: none; }
+  .win-panel.active { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; animation: fadeSlide 0.35s var(--ease); }
+  .win-copy h3 { font-size: 28px; line-height: 1.16; margin-bottom: 12px; }
+  .win-copy p { font-size: 17px; color: var(--muted); line-height: 1.58; }
+  .win-points { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .win-points li { font-size: 15px; font-weight: 700; color: var(--navy); }
+
+  /* Tab 1 Visual: Clean High-Converting Ad + Press Bar Mockup (zero spooky PDP crop!) */
+  .ad-frame {
     background: #FFFFFF;
     border: 1px solid var(--line-strong);
-    border-radius: var(--r);
+    border-radius: 10px;
     overflow: hidden;
+    max-width: 460px;
+    margin-left: auto;
+    box-shadow: 0 12px 30px rgba(1, 13, 104, 0.08);
   }
-  .sim-topbar {
+  .ad-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 20px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ad-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--navy); }
+  .ad-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Oswald, sans-serif; font-size: 13px; }
+  .ad-spon { font-size: 12px; color: var(--muted); }
+  .ad-visual { position: relative; height: 250px; overflow: hidden; }
+  .ad-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .ad-press-bar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    background: rgba(1, 13, 104, 0.94);
+    color: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: 6px;
+  }
+  .ad-press-bar span { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #FFB38A; font-weight: 700; margin-bottom: 4px; }
+  .ad-press-logos { display: flex; justify-content: space-between; gap: 10px; font-family: Oswald, sans-serif; font-size: 15px; letter-spacing: 0.05em; }
+  .ad-foot { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--tint); }
+  .ad-foot strong { display: block; font-size: 14px; color: var(--navy); }
+  .ad-foot span { font-size: 13px; color: var(--muted); }
+
+  /* Tab 2 Visual: Authentic ChatGPT Citation Preview */
+  .gpt-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .gpt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
     background: var(--tint);
     border-bottom: 1px solid var(--line);
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
-  .sim-topbar strong { color: var(--navy); font-size: 15px; }
-  .sim-toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
-  .sim-mode {
-    padding: 8px 14px;
-    background: #FFFFFF;
+  .gpt-bar strong { font-size: 14px; color: var(--navy); }
+  .gpt-switch { display: inline-flex; background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 6px; padding: 2px; }
+  .gpt-mode {
+    padding: 6px 12px;
     border: none;
-    font-family: Lato, sans-serif;
-    font-size: 14px;
+    border-radius: 4px;
+    background: transparent;
+    font-size: 13px;
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
   }
-  .sim-mode.active { background: var(--navy); color: #FFFFFF; }
-  .sim-body { padding: 24px; }
-  .sim-user-q {
-    padding: 14px 18px;
+  .gpt-mode.active { background: var(--navy); color: #FFFFFF; }
+  .gpt-body { padding: 22px; }
+  .gpt-q {
+    display: inline-block;
+    padding: 10px 14px;
     background: var(--tint);
-    border-radius: 6px;
-    font-size: 15px;
+    border-radius: 14px 14px 4px 14px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--navy);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  .sim-answer { font-size: 15px; line-height: 1.62; color: var(--ink); }
-  .sim-sources {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .sim-sources strong { color: var(--navy); }
+  .gpt-a { font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .gpt-cites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .gpt-cite { padding: 4px 10px; border-radius: 99px; background: #EBF2FF; color: var(--blue-dark); font-size: 12px; font-weight: 700; }
 
-  /* Execution Moat + Month-1 Plan + Real Clips */
-  .month-grid {
+  /* Tab 3 Visual: Compounding SEO & Revenue Proof */
+  .seo-proof-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
-  .week-col {
-    padding: 20px;
-    background: #FFFFFF;
+  .seo-stat {
+    padding: 24px 20px;
+    background: var(--tint);
+    border-radius: 8px;
     border: 1px solid var(--line-strong);
-    border-radius: var(--r);
   }
-  .week-lbl { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
-  .week-col h3 { font-size: 20px; margin-bottom: 8px; }
-  .week-col p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .seo-stat strong {
+    display: block;
+    font-family: Oswald, sans-serif;
+    font-size: 40px;
+    line-height: 1.05;
+    color: var(--navy);
+  }
+  .seo-stat span { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
 
-  .clips-grid {
+  /* =========================================================
+     5. REAL PUBLISHED CLIPS + CLEAN HORIZONTAL MONTH 1 STRIP
+     ========================================================= */
+  .clips-masonry {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
   }
-  .clip-card {
+  .clip {
     display: flex;
     flex-direction: column;
     background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r);
+    border: 1px solid var(--line);
+    border-radius: 8px;
     overflow: hidden;
     text-decoration: none;
     color: inherit;
+    transition: transform 0.28s var(--ease), border-color 0.2s ease;
   }
-  .clip-card:hover { border-color: var(--blue); }
-  .clip-thumb {
-    width: 100%;
-    height: 145px;
-    object-fit: cover;
-    background: var(--tint);
-  }
-  .clip-thumb-text {
-    height: 145px;
+  .clip:hover { transform: translateY(-4px); border-color: var(--navy); }
+  .clip-media { height: 150px; overflow: hidden; background: var(--navy); }
+  .clip-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .clip:hover .clip-media img { transform: scale(1.05); }
+  .clip-media-sl {
+    height: 150px;
     padding: 18px;
     background: var(--navy);
     color: #FFFFFF;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    font-family: Oswald, sans-serif;
+    font-family: Newsreader, Georgia, serif;
     font-size: 20px;
-    line-height: 1.15;
+    line-height: 1.25;
   }
-  .clip-meta { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .clip-pub { font-size: 13px; font-weight: 700; color: var(--orange); }
-  .clip-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.38; }
-  .clip-link { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--blue-dark); }
+  .clip-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .clip-pub { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--orange); }
+  .clip-h { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.38; }
+  .clip-go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--blue-dark); }
 
-  .proof-strip {
+  /* Slim Month 1 Rhythm Strip (No chunky card boxes) */
+  .timeline {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 36px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 56px;
     padding-top: 32px;
     border-top: 2px solid var(--navy);
   }
-  .proof-strip strong {
-    display: block;
-    font-family: Oswald, sans-serif;
-    font-size: 38px;
-    line-height: 1;
-    color: var(--navy);
-  }
-  .proof-strip span {
-    display: block;
-    font-size: 15px;
-    color: var(--muted);
-    margin-top: 6px;
-  }
+  .tl-wk { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .tl-item h3 { font-size: 20px; margin-bottom: 6px; }
+  .tl-item p { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
-  /* Founder Close (Pure SwishDM Royal Navy, zero glow) */
-  .close-band {
+  /* =========================================================
+     6. FOUNDER CLOSE
+     ========================================================= */
+  .close {
     background: var(--navy);
     color: #FFFFFF;
-    padding: 68px 0 0;
+    padding: 64px 0 0;
   }
   .close-grid {
     display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-columns: 290px minmax(0, 1fr);
     gap: 44px;
     align-items: end;
   }
-  .close-photo { width: 100%; max-width: 300px; display: block; }
-  .close-copy { padding-bottom: 60px; }
-  .close-who { font-size: 14px; font-weight: 700; color: #FFB085; margin-bottom: 10px; }
-  .close-band h2 { color: #FFFFFF; font-size: clamp(32px, 4vw, 48px); }
-  .close-copy p { font-size: 17px; line-height: 1.58; color: rgba(255, 255, 255, 0.88); margin: 16px 0 26px; max-width: 54ch; }
+  .close-photo { width: 100%; max-width: 270px; }
+  .close-copy { padding-bottom: 58px; }
+  .close-who { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FFB38A; margin-bottom: 10px; }
+  .close h2 { color: #FFFFFF; font-size: clamp(30px, 4vw, 48px); }
+  .close-copy p { font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, 0.88); margin: 16px 0 26px; max-width: 50ch; }
 
   @media (max-width: 920px) {
-    .hero-grid, .gap-row, .pitch-grid, .sim-grid, .month-grid, .clips-grid, .proof-strip, .close-grid {
+    .hero-main, .studio, .bs-row, .win-panel.active, .clips-masonry, .timeline, .seo-proof-grid, .close-grid {
       grid-template-columns: 1fr;
     }
-    .compare-stage { height: 380px; }
-    .quote-callout-overlay { display: none; }
-    .close-photo { max-width: 220px; }
+    .ad-frame { margin: 0; max-width: 100%; }
+    .close-photo { max-width: 210px; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero-band">
+<header class="hero">
   <div class="wrap">
     <div class="masthead">
-      <div class="brand-lockup">
-        <img src="https://madebyswishdm.com/ai-buyer-scan/assets/swishdm-logo-light.png" alt="SwishDM" width="164" height="40">
-        <span class="x-sep" aria-hidden="true">×</span>
-        <span class="client-mark">
+      <div class="lockup">
+        <img src="https://madebyswishdm.com/ai-buyer-scan/assets/swishdm-logo-light.png" alt="SwishDM" width="156" height="38">
+        <span class="sep" aria-hidden="true">×</span>
+        <span class="client-chip">
           <img src="https://bedgear.com/cdn/shop/files/Bedgear_Logo_400x.png" alt="BEDGEAR">
-          <span>BEDGEAR</span>
         </span>
       </div>
-      <div class="mast-actions">
-        <span class="mast-meta">Digital PR Brief · Prepared for BEDGEAR</span>
-        <a class="btn sm" href="#talk">Book a call</a>
+      <div class="mast-right">
+        <span class="mast-note">Digital PR Concept Brief</span>
+        <a class="btn sm" href="#talk">Book 20 min</a>
       </div>
     </div>
 
-    <div class="hero-grid">
+    <div class="hero-main">
       <div>
-        <p class="hero-kicker">Expert-Led Digital PR · Prepared by SwishDM</p>
-        <h1>Get BEDGEAR quoted as the sleep authority national press trusts.</h1>
-        <p class="hero-sub">Shoppers are bombarded with lookalike ads and AI-generated brands. Earning national news and lifestyle features where journalists quote BEDGEAR's sleep experts builds third-party trust for your ads and site, high-authority links for Google, and brand citations for ChatGPT.</p>
-        <div class="hero-cta-row">
-          <a class="btn" href="#pitches">See 3 story angles for BEDGEAR</a>
-          <a class="btn ghost" href="#clips">See recent press we landed</a>
-        </div>
-        <div class="hero-metrics">
-          <div>
-            <strong>Zero</strong>
-            <span>Paid placements or gift guides</span>
-          </div>
-          <div>
-            <strong>4 live</strong>
-            <span>Editorial sleep stories missing BEDGEAR</span>
-          </div>
-          <div>
-            <strong>&lt;60 min</strong>
-            <span>Required from your team in Month 1</span>
-          </div>
+        <span class="eyebrow">Expert-Led Digital PR · SwishDM</span>
+        <h1>Get BEDGEAR quoted by national press.</h1>
+        <p class="hero-lead">Shoppers tune out lookalike ads and AI-generated brands. Earning national stories where journalists quote BEDGEAR's sleep experts builds instant trust for your ads, authority links for Google, and citations for ChatGPT.</p>
+        <p class="hero-rule">Zero paid placements or gift guides. Pure brand-expert authority.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#studio">Explore 3 story angles</a>
+          <a class="btn ghost" href="#clips">See press we landed</a>
         </div>
       </div>
 
-      <figure class="editorial-sheet" style="margin:0;">
-        <div class="sheet-head">
-          <span>Editorial Story Concept</span>
-          <span class="sheet-tag">Concept Mockup</span>
+      <figure class="mag-card" style="margin:0;">
+        <div class="mag-bar">
+          <span>National Health &amp; Sleep Desk</span>
+          <span class="badge">Concept Preview</span>
         </div>
-        <img class="sheet-photo" src="https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-editorial-bg.jpg" alt="Editorial bedroom lifestyle photography">
-        <div class="sheet-body">
-          <p class="sheet-pub">National Lifestyle &amp; Health Desk Pitch</p>
-          <p class="sheet-title">The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep</p>
-          <p>Journalists run sleep-temperature and recovery stories every week. Instead of pitching a product listing, SwishDM positions BEDGEAR's sleep specialists as the quoted authority behind the data.</p>
-          <p class="sheet-credit">Expert source credited: Sleep Performance Experts at BEDGEAR (bedgear.com)</p>
+        <div class="mag-img-wrap">
+          <img src="https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-editorial-bg.jpg" alt="Editorial bedroom lifestyle scene">
+        </div>
+        <div class="mag-body">
+          <p class="mag-desk">Sleep Science · Consumer Study</p>
+          <p class="mag-headline">The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep</p>
+          <div class="mag-quote">"Most people lower the thermostat and wonder why they still wake up at 2 a.m. The real culprit is trapped heat inside the bed microclimate."</div>
+          <div class="mag-credit">
+            <span>Sleep Performance Experts, BEDGEAR</span>
+            <span class="mag-link-pill">&#8599; bedgear.com</span>
+          </div>
         </div>
       </figure>
+    </div>
+  </div>
+
+  <div class="outlet-band" aria-label="Target and landed national outlets">
+    <div class="wrap outlet-row">
+      <span class="outlet-item">Southern Living</span>
+      <span class="outlet-item">Daily Express</span>
+      <span class="outlet-item">Healthline</span>
+      <span class="outlet-item">Nine.com.au</span>
+      <span class="outlet-item">Sleep Foundation</span>
+      <span class="outlet-item">Real Simple</span>
+      <span class="outlet-item">Daily Record</span>
+      <span class="outlet-item">USA Today</span>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- Explicit Scope Clarity: Steph + Jonathan's exact DPR guardrail -->
-  <section class="sec">
-    <div class="wrap">
+  <!-- 2. INTERACTIVE NEWSROOM PITCH STUDIO -->
+  <section class="sec" id="studio">
+    <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-note">How SwishDM Digital PR works</p>
-        <h2>Digital PR builds brand authority, not paid product placements.</h2>
-        <p class="lead">Before you read the angles below, here is the clear line between Digital PR (what our PR team runs) and promotional product PR.</p>
+        <p class="sec-kicker">Month 1 Pitch Studio</p>
+        <h2>3 expert stories we would pitch for BEDGEAR.</h2>
+        <p class="sec-sub">Click each story to preview how the article reads, how BEDGEAR gets quoted without pitching a single SKU, and the exact journalist email behind it.</p>
       </div>
-      <table class="scope-table">
-        <thead>
-          <tr>
-            <th class="yes">What SwishDM Digital PR delivers</th>
-            <th class="no">What this is NOT</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Expert commentary &amp; data studies:</strong> We position BEDGEAR's founder or sleep specialists as the industry voice journalists quote on sleep science, bedroom temperature, and recovery trends.</td>
-            <td><strong>Not product roundups or gift guides:</strong> We do not pitch individual pillow or mattress SKUs into pay-to-play affiliate lists or glossy holiday gift guides.</td>
-          </tr>
-          <tr>
-            <td><strong>Earned brand trust &amp; editorial links:</strong> Every live feature builds "As Featured In" credibility you can deploy across paid ads and product pages, plus high-authority links back to bedgear.com.</td>
-            <td><strong>Not sponsored advertorials:</strong> Journalists cover these stories because the insight or consumer data is genuinely newsworthy, not because a brand bought ad space.</td>
-          </tr>
-          <tr>
-            <td><strong>Compounding SEO + AI search upside:</strong> Independent editorial publications are the exact third-party sources Google and ChatGPT rely on when deciding which sleep brands to trust and cite.</td>
-            <td><strong>Not a one-off AI report you could DIY:</strong> AI can brainstorm headlines in 10 seconds, but it cannot monitor newsdesks daily, pitch editors credibly, and land real national links.</td>
-          </tr>
-        </tbody>
-      </table>
+
+      <div class="studio">
+        <div class="pitch-tabs" role="tablist">
+          <button class="pitch-tab active" type="button" data-idx="0">
+            <span class="pitch-tab-type">Consumer Data Study</span>
+            <span class="pitch-tab-title">The Bedroom Heat Tax</span>
+            <span class="pitch-tab-hint">Original survey data built for national pickup</span>
+          </button>
+          <button class="pitch-tab" type="button" data-idx="1">
+            <span class="pitch-tab-type">Reactive Newsjack</span>
+            <span class="pitch-tab-title">The 2 A.M. Flip Test</span>
+            <span class="pitch-tab-hint">Fast expert quotes on trending sleep stories</span>
+          </button>
+          <button class="pitch-tab" type="button" data-idx="2">
+            <span class="pitch-tab-type">Seasonal Advice</span>
+            <span class="pitch-tab-title">5 Winter Heating Mistakes</span>
+            <span class="pitch-tab-hint">Syndicated consumer tips for home &amp; health desks</span>
+          </button>
+        </div>
+
+        <div class="article-stage" id="articleStage">
+          <div class="article-chrome">
+            <span class="article-masthead" id="artMasthead"></span>
+            <span class="article-tag">Illustrative Editorial Concept · Zero Product Placement</span>
+          </div>
+          <div class="article-content">
+            <h3 class="article-h" id="artTitle"></h3>
+            <p class="article-dek" id="artDek"></p>
+            <div class="quote-highlight">
+              <p class="quote-highlight-lbl">How BEDGEAR appears in the article</p>
+              <blockquote id="artQuote"></blockquote>
+              <p class="quote-highlight-attr" id="artAttr"></p>
+            </div>
+            <div class="article-meta-row">
+              <div class="desk-pills" id="artDesks"></div>
+              <button class="email-toggle" id="emailToggle" type="button" aria-expanded="false">Peek at journalist pitch &#8595;</button>
+            </div>
+            <div class="pitch-email-panel" id="artEmail"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 4 Verified Live Editorial Sleep-Expert Stories (Zero Product Roundups!) -->
+  <!-- 3. LIVE EDITORIAL DESK GAPS -->
   <section class="sec alt" id="gaps">
-    <div class="wrap">
+    <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-note">Live editorial desk check</p>
-        <h2>4 national sleep-advice stories quoting experts right now. BEDGEAR is in 0.</h2>
-        <p class="lead">Every article below is a real, live editorial advice piece (not a shopping roundup) where journalists needed a sleep specialist quote. Each one links to another expert instead of BEDGEAR.</p>
+        <p class="sec-kicker">Live Editorial Check</p>
+        <h2>4 live sleep stories quoting experts right now. BEDGEAR is in 0.</h2>
+        <p class="sec-sub">Real advice articles published by national desks (not shopping lists) quoting outside sleep specialists instead of BEDGEAR.</p>
       </div>
-      <div class="gap-list">
-        <article class="gap-row">
-          <div>
-            <div class="gap-outlet">
-              <img src="https://www.google.com/s2/favicons?domain=express.co.uk&amp;sz=64" alt="">
-              <span>Daily Express</span>
-            </div>
-            <span class="gap-status">0 BEDGEAR mentions</span>
+
+      <div class="broadsheet">
+        <article class="bs-row">
+          <div class="bs-outlet">
+            <img src="https://www.google.com/s2/favicons?domain=express.co.uk&amp;sz=64" alt="">
+            <span>Daily Express</span>
           </div>
-          <div class="gap-article">
-            <h3><a href="https://www.express.co.uk/life-style/health/2047471/side-sleepers-using-the-wrong-pillow" target="_blank" rel="noopener">Side sleepers are realising they are using the wrong pillow &#8599;</a></h3>
-            <p>National lifestyle piece quoting external sleep specialists on neck alignment, shoulder gap, and why standard flat pillows wreck morning recovery.</p>
+          <div class="bs-headline">
+            <a href="https://www.express.co.uk/life-style/health/2047471/side-sleepers-using-the-wrong-pillow" target="_blank" rel="noopener">Side sleepers are realising they are using the wrong pillow &#8599;</a>
           </div>
-          <div class="gap-pitch">
-            <strong>Expert angle for BEDGEAR</strong>
-            Contribute physiological sleep-posture commentary from BEDGEAR's sleep ergonomics team on how body type and sleep position dictate cervical alignment.
+          <div class="bs-fit">
+            <strong>Expert angle</strong>
+            Neck alignment &amp; shoulder-gap ergonomics commentary
           </div>
         </article>
 
-        <article class="gap-row">
-          <div>
-            <div class="gap-outlet">
-              <img src="https://www.google.com/s2/favicons?domain=sleepfoundation.org&amp;sz=64" alt="">
-              <span>Sleep Foundation</span>
-            </div>
-            <span class="gap-status">0 BEDGEAR mentions</span>
+        <article class="bs-row">
+          <div class="bs-outlet">
+            <img src="https://www.google.com/s2/favicons?domain=sleepfoundation.org&amp;sz=64" alt="">
+            <span>Sleep Foundation</span>
           </div>
-          <div class="gap-article">
-            <h3><a href="https://www.sleepfoundation.org/bedroom-environment/best-temperature-for-sleep" target="_blank" rel="noopener">The Best Temperature for Sleep &#8599;</a></h3>
-            <p>High-authority sleep science resource explaining how core temperature drops trigger slow-wave sleep and why trapped bedroom heat fragments REM cycles.</p>
+          <div class="bs-headline">
+            <a href="https://www.sleepfoundation.org/bedroom-environment/best-temperature-for-sleep" target="_blank" rel="noopener">The Best Temperature for Sleep &#8599;</a>
           </div>
-          <div class="gap-pitch">
-            <strong>Expert angle for BEDGEAR</strong>
-            Publish original survey data on bedroom microclimate conflicts between couples to earn authoritative citations and links from sleep-health writers.
+          <div class="bs-fit">
+            <strong>Expert angle</strong>
+            Original survey data on couple bedroom temperature fights
           </div>
         </article>
 
-        <article class="gap-row">
-          <div>
-            <div class="gap-outlet">
-              <img src="https://www.google.com/s2/favicons?domain=healthline.com&amp;sz=64" alt="">
-              <span>Healthline</span>
-            </div>
-            <span class="gap-status">0 BEDGEAR mentions</span>
+        <article class="bs-row">
+          <div class="bs-outlet">
+            <img src="https://www.google.com/s2/favicons?domain=healthline.com&amp;sz=64" alt="">
+            <span>Healthline</span>
           </div>
-          <div class="gap-article">
-            <h3><a href="https://www.healthline.com/health/sleep/best-temperature-to-sleep" target="_blank" rel="noopener">Best Temperature to Sleep: Research and Sleep Tips &#8599;</a></h3>
-            <p>Editorial medical-reviewed sleep guide covering nocturnal overheating, circadian thermoregulation, and practical bedroom cooling habits.</p>
+          <div class="bs-headline">
+            <a href="https://www.healthline.com/health/sleep/best-temperature-to-sleep" target="_blank" rel="noopener">Best Temperature to Sleep: Research and Sleep Tips &#8599;</a>
           </div>
-          <div class="gap-pitch">
-            <strong>Expert angle for BEDGEAR</strong>
-            Pitch reactive expert commentary on the "sauna effect" trapped inside synthetic bedding during winter heating season and humid summer nights.
+          <div class="bs-fit">
+            <strong>Expert angle</strong>
+            Reactive commentary on winter bedroom overheating
           </div>
         </article>
 
-        <article class="gap-row">
-          <div>
-            <div class="gap-outlet">
-              <img src="https://www.google.com/s2/favicons?domain=sleepopolis.com&amp;sz=64" alt="">
-              <span>Sleepopolis</span>
-            </div>
-            <span class="gap-status">0 BEDGEAR mentions</span>
+        <article class="bs-row">
+          <div class="bs-outlet">
+            <img src="https://www.google.com/s2/favicons?domain=sleepopolis.com&amp;sz=64" alt="">
+            <span>Sleepopolis</span>
           </div>
-          <div class="gap-article">
-            <h3><a href="https://sleepopolis.com/guides/how-often-should-you-replace-your-pillows/" target="_blank" rel="noopener">How Often Should You Replace Your Pillows? &#8599;</a></h3>
-            <p>Evergreen editorial guide quoting sleep specialists on hygiene, moisture buildup, allergen accumulation, and the physical fold test.</p>
+          <div class="bs-headline">
+            <a href="https://sleepopolis.com/guides/how-often-should-you-replace-your-pillows/" target="_blank" rel="noopener">How Often Should You Replace Your Pillows? &#8599;</a>
           </div>
-          <div class="gap-pitch">
-            <strong>Expert angle for BEDGEAR</strong>
-            Own the "18-month sleep hygiene check" narrative with an expert checklist journalists syndicate across regional news and home desks.
+          <div class="bs-fit">
+            <strong>Expert angle</strong>
+            Syndicated 18-month sleep hygiene checklist
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 3 Pure Expert-Led Story Pitches (ZERO Product Placement!) -->
-  <section class="sec" id="pitches">
-    <div class="wrap">
+  <!-- 4. ONE ARTICLE, THREE WINS (Clean Interactive Visual Stage) -->
+  <section class="sec" id="wins">
+    <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-note">Ready-to-pitch Month 1 angles</p>
-        <h2>3 expert-led story concepts we would pitch for BEDGEAR.</h2>
-        <p class="lead">Every concept below follows pure Digital PR rules: zero product pitches, genuine newsroom value, and brand credit linking back to BEDGEAR as the quoted authority.</p>
+        <p class="sec-kicker">Why Brands Pay For This</p>
+        <h2>What happens the week one expert story lands.</h2>
       </div>
 
-      <div class="pitch-grid">
-        <article class="pitch-item">
-          <div class="pitch-top">
-            <strong>Consumer Data Study</strong>
-            <span>High Syndication</span>
-          </div>
-          <div class="pitch-body">
-            <h3>The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep</h3>
-            <p>A fast national consumer survey uncovering how thermostat fights, heavy winter heating, and heat-trapping bedding cause 2 A.M. wake-ups and lost workday focus.</p>
-            <div class="pitch-meta">
-              <strong>Target desks:</strong> National lifestyle, health &amp; home editors (Express, Nine, USA Today, Real Simple).<br>
-              <strong>Credit earned:</strong> "Sleep Performance Experts at BEDGEAR" + editorial link to bedgear.com.
-            </div>
-          </div>
-          <details class="pitch-drawer">
-            <summary>Read illustrative journalist pitch</summary>
-            <div class="pitch-email">Illustrative pitch example (survey numbers are sample placeholders until we run the study):
-
-Subject: New survey: Bedroom overheating now wakes 1 in 3 couples before 3 a.m.
-
-Hi [Journalist],
-
-Saw your recent piece on bedroom sleep habits. Sleep specialists at BEDGEAR just surveyed 1,500 adults on nighttime overheating and found a clear split between couples on ideal bedroom temperature.
-
-Key takeaways include the top 3 bedroom airflow mistakes trapping heat in winter and a quick 30-second check sleepers can do tonight.
-
-Happy to send the full dataset and a clean expert quote credited to BEDGEAR if useful for an upcoming story?</div>
-          </details>
-        </article>
-
-        <article class="pitch-item">
-          <div class="pitch-top">
-            <strong>Reactive Expert Commentary</strong>
-            <span>Fast-Turn Newsjack</span>
-          </div>
-          <div class="pitch-body">
-            <h3>The 2 A.M. Flip Test: What Waking Up Hot Signals About Your Sleep Microclimate</h3>
-            <p>Rapid-response expert commentary ready whenever national desks cover heatwaves, winter heating bills, daylight saving fatigue, or viral sleep hacks.</p>
-            <div class="pitch-meta">
-              <strong>Target desks:</strong> Breaking lifestyle &amp; wellness reporters on tight daily deadlines.<br>
-              <strong>Credit earned:</strong> Quoted specialist attribution + brand link inside high-traffic trending articles.
-            </div>
-          </div>
-          <details class="pitch-drawer">
-            <summary>Read sample journalist pitch</summary>
-            <div class="pitch-email">Subject: Expert comment: Why flipping your pillow at 2 a.m. is an airflow warning sign
-
-Hi [Journalist],
-
-With temperatures shifting this week, sleep performance specialists at BEDGEAR have put together a short expert breakdown on why waking up hot interrupts slow-wave recovery, even when your thermostat is set low.
-
-Includes 3 no-cost bedroom habits that help core temperature drop faster before bed (zero product mentions).
-
-Would you like the 3-bullet expert quote for your sleep coverage this week?</div>
-          </details>
-        </article>
-
-        <article class="pitch-item">
-          <div class="pitch-top">
-            <strong>Seasonal Advice Feature</strong>
-            <span>Evergreen Pickup</span>
-          </div>
-          <div class="pitch-body">
-            <h3>5 Winter Heating Habits Wrecking Deep Sleep, According to Sleep Specialists</h3>
-            <p>Actionable seasonal guidance explaining why cranking radiators overnight backfires on REM sleep, paired with exact room-temperature and airflow guidelines.</p>
-            <div class="pitch-meta">
-              <strong>Target desks:</strong> Regional &amp; national home, family, and consumer advice editors.<br>
-              <strong>Credit earned:</strong> Multi-outlet syndicated brand mentions and high-authority links.
-            </div>
-          </div>
-          <details class="pitch-drawer">
-            <summary>Read sample journalist pitch</summary>
-            <div class="pitch-email">Subject: Sleep specialists warn: 5 winter heating habits silently ruining deep sleep
-
-Hi [Journalist],
-
-As households turn heating up overnight, sleep experts at BEDGEAR are flagging five common winter bedroom mistakes that prevent the 1-degree core temperature drop needed for restorative sleep.
-
-Each tip is practical, non-promotional, and ready to drop straight into a winter wellness roundup.
-
-Want me to send the full 5-point expert commentary over?</div>
-          </details>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Storefront Trust Preview -->
-  <section class="sec alt" id="trust">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-note">Where brand authority pays off immediately</p>
-        <h2>How earned expert press lifts trust on BEDGEAR's live product pages.</h2>
-        <p class="lead">You do not need a product review to use national press on your site and paid ads. Once BEDGEAR's sleep experts are featured in major publications, that brand-level "As Featured In" credibility validates cold traffic on high-ticket pages immediately. Drag the divider below.</p>
+      <div class="win-nav" role="tablist">
+        <button class="win-btn active" type="button" data-win="ads">Paid Ads &amp; Trust</button>
+        <button class="win-btn" type="button" data-win="ai">ChatGPT Citations</button>
+        <button class="win-btn" type="button" data-win="seo">Google Authority</button>
       </div>
 
-      <div class="sku-tabs" role="tablist">
-        <button class="sku-tab active" type="button" data-sku="storm">Storm® Performance Pillow ($199.99)</button>
-        <button class="sku-tab" type="button" data-sku="m3">M3® Performance Mattress ($2,999.99)</button>
-      </div>
-
-      <div class="compare-stage" id="compareStage">
-        <div class="compare-layer compare-before">
-          <img id="imgBefore" src="https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-storm-pdp.jpg" alt="BEDGEAR live product page today">
-          <span class="compare-badge">Today · Cold ad traffic sees brand claims only</span>
+      <!-- Win 1: Paid Ads & Trust -->
+      <div class="win-panel active" data-panel="ads">
+        <div class="win-copy">
+          <h3>Turn earned press into instant cold-traffic trust.</h3>
+          <p>You do not need a product review to use national press across your ads and landing pages. Once BEDGEAR's sleep experts are quoted in major outlets, that brand-level credibility separates you from every generic DTC ad in the feed.</p>
+          <ul class="win-points">
+            <li>&#10003; Use "Sleep Experts Featured In" across Meta ads and high-ticket pages</li>
+            <li>&#10003; Stand out immediately from faceless AI-generated competitors</li>
+          </ul>
         </div>
-        <div class="compare-layer compare-after" id="compareAfter">
-          <img id="imgAfter" src="https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-storm-pdp.jpg" alt="BEDGEAR product page with earned brand press bar">
-          <div class="press-strip-overlay">
-            <span class="lbl">Sleep Experts Featured In</span>
-            <div class="press-logos">
-              <span>EXPRESS</span>
-              <span>REAL SIMPLE</span>
-              <span>NINE</span>
-              <span>HEALTHLINE</span>
+        <div class="ad-frame">
+          <div class="ad-head">
+            <div class="ad-brand">
+              <span class="ad-dot">BG</span>
+              <span>BEDGEAR</span>
+            </div>
+            <span class="ad-spon">Sponsored · Ad Creative Concept</span>
+          </div>
+          <div class="ad-visual">
+            <img src="https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-editorial-bg.jpg" alt="BEDGEAR lifestyle creative">
+            <div class="ad-press-bar">
+              <span>Sleep Experts Featured In</span>
+              <div class="ad-press-logos">
+                <span>EXPRESS</span>
+                <span>HEALTHLINE</span>
+                <span>REAL SIMPLE</span>
+                <span>NINE</span>
+              </div>
             </div>
           </div>
-          <div class="quote-callout-overlay">
-            <strong>Brand-level third-party authority</strong>
-            <p>"BEDGEAR's sleep performance specialists share science-backed bedroom airflow and recovery advice across national lifestyle and health press."</p>
+          <div class="ad-foot">
+            <div>
+              <strong>Built for hot sleepers. Backed by sleep specialists.</strong>
+              <span>bedgear.com</span>
+            </div>
+            <span class="mag-link-pill">Shop Now</span>
           </div>
         </div>
-        <div class="compare-divider" id="compareDivider" aria-hidden="true">
-          <div class="compare-knob">&#8596;</div>
-        </div>
-      </div>
-      <input class="compare-range" id="compareRange" type="range" min="10" max="90" value="50" aria-label="Compare before and after brand press authority">
-    </div>
-  </section>
-
-  <!-- Built-In AI Search Bonus -->
-  <section class="sec" id="ai-bonus">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-note">The built-in AI search bonus</p>
-        <h2>The exact publications shoppers trust are the sources ChatGPT cites.</h2>
-        <p class="lead">We lead with real press credibility and brand authority first. As a built-in bonus, every national editorial citation trains search engines and AI assistants to recognize BEDGEAR as a trusted sleep authority.</p>
       </div>
 
-      <div class="sim-grid">
-        <div class="sim-prompts">
-          <button class="sim-btn active" type="button" data-q="0">"I keep waking up hot at 2 a.m. What do sleep experts say causes it and which brands specialize in breathable bedding?"</button>
-          <button class="sim-btn" type="button" data-q="1">"Which sleep brands are actually cited by sleep experts for airflow and temperature regulation?"</button>
-          <button class="sim-btn" type="button" data-q="2">"Is BEDGEAR legit and respected in the sleep space, or just another paid-ad mattress brand?"</button>
+      <!-- Win 2: ChatGPT Bonus -->
+      <div class="win-panel" data-panel="ai">
+        <div class="win-copy">
+          <h3>The built-in AI search bonus.</h3>
+          <p>We lead with press credibility first. Because ChatGPT and Gemini pull brand recommendations from independent health and lifestyle publications, every earned quote trains AI to trust BEDGEAR too.</p>
         </div>
-        <div class="sim-window">
-          <div class="sim-topbar">
-            <strong>ChatGPT Buyer Question Preview (Illustrative Concept)</strong>
-            <div class="sim-toggle">
-              <button class="sim-mode active" type="button" data-mode="before">Today</button>
-              <button class="sim-mode" type="button" data-mode="after">After Earned Expert Press</button>
+        <div class="gpt-card">
+          <div class="gpt-bar">
+            <strong>ChatGPT Preview (Illustrative Concept)</strong>
+            <div class="gpt-switch">
+              <button class="gpt-mode active" type="button" data-gpt="before">Today</button>
+              <button class="gpt-mode" type="button" data-gpt="after">After Earned Press</button>
             </div>
           </div>
-          <div class="sim-body">
-            <div class="sim-user-q" id="simQ"></div>
-            <div class="sim-answer" id="simA"></div>
-            <div class="sim-sources" id="simS"></div>
+          <div class="gpt-body">
+            <div class="gpt-q">"I keep waking up hot at 2 a.m. Which sleep brands do sleep experts actually cite for airflow?"</div>
+            <p class="gpt-a" id="gptText"></p>
+            <div class="gpt-cites" id="gptCites"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win 3: Google Authority -->
+      <div class="win-panel" data-panel="seo">
+        <div class="win-copy">
+          <h3>High-authority links that compound organic revenue.</h3>
+          <p>Paid ads stop the second you pause spend. National editorial links stay live permanently, lifting domain authority across every category page on bedgear.com.</p>
+        </div>
+        <div class="seo-proof-grid">
+          <div class="seo-stat">
+            <strong>$16.3M</strong>
+            <span>Organic search sales driven for EcoFlow</span>
+          </div>
+          <div class="seo-stat">
+            <strong>+445%</strong>
+            <span>Organic traffic growth for Stitch Golf</span>
+          </div>
+          <div class="seo-stat">
+            <strong>+297%</strong>
+            <span>E-commerce revenue lift for Drum Center</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Month-1 Execution + Real Published Clips + Agency Moat -->
+  <!-- 5. REAL PUBLISHED CLIPS + MONTH 1 TIMELINE -->
   <section class="sec alt" id="clips">
-    <div class="wrap">
+    <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-note">Proof of human execution</p>
-        <h2>Recent national press landed by SwishDM's PR team.</h2>
-        <p class="lead">Any team can prompt an AI tool to write headlines. Landing real editorial coverage takes daily journalist outreach, newsdesk timing, and credible non-promotional pitching. Here are four live national articles our PR team landed using this exact expert-commentary approach.</p>
+        <p class="sec-kicker">Proof of Execution</p>
+        <h2>Recent press our PR team landed with this exact playbook.</h2>
+        <p class="sec-sub">AI can brainstorm headlines in 10 seconds. It cannot pitch national editors every morning and earn live links like these.</p>
       </div>
 
-      <div class="clips-grid">
-        <a class="clip-card" href="https://www.southernliving.com/the-best-seat-on-a-plane-for-fast-wi-fi-12023530" target="_blank" rel="noopener">
-          <div class="clip-thumb-text">Southern Living · Expert Travel Advice</div>
-          <div class="clip-meta">
+      <div class="clips-masonry">
+        <a class="clip" href="https://www.southernliving.com/the-best-seat-on-a-plane-for-fast-wi-fi-12023530" target="_blank" rel="noopener">
+          <div class="clip-media-sl">Southern Living</div>
+          <div class="clip-body">
             <span class="clip-pub">Southern Living</span>
-            <span class="clip-title">The Best Seat on a Plane for Fast Wi-Fi</span>
-            <span class="clip-link">Read live article &#8599;</span>
+            <span class="clip-h">The Best Seat on a Plane for Fast Wi-Fi</span>
+            <span class="clip-go">Read live article &#8599;</span>
           </div>
         </a>
 
-        <a class="clip-card" href="https://www.express.co.uk/finance/personalfinance/2242159/uk-households-press-one-button" target="_blank" rel="noopener">
-          <img class="clip-thumb" src="https://cdn.images.express.co.uk/img/dynamic/23/1200x630/7109680.jpg" alt="Daily Express live feature" referrerpolicy="no-referrer">
-          <div class="clip-meta">
+        <a class="clip" href="https://www.express.co.uk/finance/personalfinance/2242159/uk-households-press-one-button" target="_blank" rel="noopener">
+          <div class="clip-media">
+            <img src="https://cdn.images.express.co.uk/img/dynamic/23/1200x630/7109680.jpg" alt="Daily Express feature" referrerpolicy="no-referrer">
+          </div>
+          <div class="clip-body">
             <span class="clip-pub">Daily Express</span>
-            <span class="clip-title">UK households urged to press one button before energy rates shift</span>
-            <span class="clip-link">Read live article &#8599;</span>
+            <span class="clip-h">UK households urged to press one button before rates shift</span>
+            <span class="clip-go">Read live article &#8599;</span>
           </div>
         </a>
 
-        <a class="clip-card" href="https://www.nine.com.au/lifestyle/food/mango-signs-of-good-flavour-shape-blemishes-20261110-p61cu7.html" target="_blank" rel="noopener">
-          <img class="clip-thumb" src="https://static.ffx.io/images/$zoom_0.7317%2C$multiply_2%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/c_scale%2Cw_1200%2Cq_88%2Cf_auto/f550809f0484daaaafe36121fb02cd098a63b22c545c0882092abf9fe76ae7a1" alt="Nine.com.au live feature" referrerpolicy="no-referrer">
-          <div class="clip-meta">
+        <a class="clip" href="https://www.nine.com.au/lifestyle/food/mango-signs-of-good-flavour-shape-blemishes-20261110-p61cu7.html" target="_blank" rel="noopener">
+          <div class="clip-media">
+            <img src="https://static.ffx.io/images/$zoom_0.7317%2C$multiply_2%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/c_scale%2Cw_1200%2Cq_88%2Cf_auto/f550809f0484daaaafe36121fb02cd098a63b22c545c0882092abf9fe76ae7a1" alt="Nine.com.au feature" referrerpolicy="no-referrer">
+          </div>
+          <div class="clip-body">
             <span class="clip-pub">Nine.com.au</span>
-            <span class="clip-title">Expert reveals simple signs of peak flavour shoppers miss</span>
-            <span class="clip-link">Read live article &#8599;</span>
+            <span class="clip-h">Expert reveals simple signs of peak flavour shoppers miss</span>
+            <span class="clip-go">Read live article &#8599;</span>
           </div>
         </a>
 
-        <a class="clip-card" href="https://www.dailyrecord.co.uk/lifestyle/property/five-property-changes-could-give-37560149" target="_blank" rel="noopener">
-          <img class="clip-thumb" src="https://i2-prod.dailyrecord.co.uk/article37560963.ece/ALTERNATES/s1200d/1_grumpy-neighbour.jpg" alt="Daily Record live feature" referrerpolicy="no-referrer">
-          <div class="clip-meta">
+        <a class="clip" href="https://www.dailyrecord.co.uk/lifestyle/property/five-property-changes-could-give-37560149" target="_blank" rel="noopener">
+          <div class="clip-media">
+            <img src="https://i2-prod.dailyrecord.co.uk/article37560963.ece/ALTERNATES/s1200d/1_grumpy-neighbour.jpg" alt="Daily Record feature" referrerpolicy="no-referrer">
+          </div>
+          <div class="clip-body">
             <span class="clip-pub">Daily Record</span>
-            <span class="clip-title">Five property changes experts warn could cost homeowners</span>
-            <span class="clip-link">Read live article &#8599;</span>
+            <span class="clip-h">Five property changes experts warn could cost homeowners</span>
+            <span class="clip-go">Read live article &#8599;</span>
           </div>
         </a>
       </div>
 
-      <div class="sec-head" style="margin-top:56px;">
-        <p class="sec-note">How Month 1 runs</p>
-        <h2>Under 60 minutes from your team. SwishDM handles the rest.</h2>
-      </div>
-      <div class="month-grid">
-        <div class="week-col">
-          <div class="week-lbl">Week 1</div>
-          <h3>Spokesperson &amp; angle lock</h3>
-          <p>One 30-minute kickoff call to lock your expert voice, brand guardrails, and first 3 non-promotional story angles.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-wk">Week 1 · 30 min</div>
+          <h3>Lock spokesperson &amp; angles</h3>
+          <p>One kickoff call to align your expert voice and first 3 non-promotional stories.</p>
         </div>
-        <div class="week-col">
-          <div class="week-lbl">Week 2</div>
-          <h3>Data &amp; quote sign-off</h3>
-          <p>We draft the expert commentary and data release. You review and approve exact wording in under 15 minutes.</p>
+        <div class="tl-item">
+          <div class="tl-wk">Week 2 · 15 min</div>
+          <h3>Approve quotes &amp; data</h3>
+          <p>We draft every release and quote. You review exact wording before anything goes out.</p>
         </div>
-        <div class="week-col">
-          <div class="week-lbl">Week 3</div>
-          <h3>Live newsdesk outreach</h3>
-          <p>Our PR specialists pitch targeted lifestyle, health, and home journalists plus handle daily reactive press requests.</p>
+        <div class="tl-item">
+          <div class="tl-wk">Week 3 · Hands-off</div>
+          <h3>Live newsdesk pitching</h3>
+          <p>Our PR team pitches national health, home &amp; lifestyle desks plus daily reactive requests.</p>
         </div>
-        <div class="week-col">
-          <div class="week-lbl">Week 4</div>
-          <h3>Placements &amp; trust rollout</h3>
-          <p>Track live coverage, brand links, and AI citations, and plug "As Featured In" authority straight into ads and PDPs.</p>
-        </div>
-      </div>
-
-      <div class="proof-strip">
-        <div>
-          <strong>$16.3M</strong>
-          <span>Organic search sales driven for EcoFlow</span>
-        </div>
-        <div>
-          <strong>+445%</strong>
-          <span>Organic traffic growth for Stitch Golf</span>
-        </div>
-        <div>
-          <strong>+297%</strong>
-          <span>E-commerce revenue lift for Drum Center of Portsmouth</span>
+        <div class="tl-item">
+          <div class="tl-wk">Week 4 · Rollout</div>
+          <h3>Clips, links &amp; ad trust</h3>
+          <p>Track live features and plug "As Featured In" credibility straight into ads and site.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="close-band" id="talk">
+<footer class="close" id="talk">
   <div class="wrap">
     <div class="close-grid">
       <img class="close-photo" src="https://madebyswishdm.com/ai-view/img/jonathan-kiekbusch.webp" alt="Jonathan Kiekbusch, Founder of SwishDM">
       <div class="close-copy">
         <p class="close-who">Jonathan Kiekbusch · Founder, SwishDM</p>
         <h2>Want to map BEDGEAR's first 3 expert press angles?</h2>
-        <p>Take 20 minutes with Jonathan to walk through the live editorial desks in your category, see how our Digital PR team earns non-promotional brand features, and decide whether it fits your Q1 growth plan.</p>
+        <p>Take 20 minutes with Jonathan to walk through the live desks in your category and see how our PR team earns non-promotional national coverage.</p>
         <a class="btn" href="https://tidycal.com/m5llvq1/strategy-session" target="_blank" rel="noopener">Book a call with Jonathan</a>
       </div>
     </div>
@@ -1137,93 +1114,126 @@ Want me to send the full 5-point expert commentary over?</div>
 </footer>
 
 <script>
-(function(){
-  const range = document.getElementById('compareRange');
-  const after = document.getElementById('compareAfter');
-  const div = document.getElementById('compareDivider');
-  const stage = document.getElementById('compareStage');
-  function setPos(v){
-    const p = Math.max(10, Math.min(90, Number(v) || 50));
-    after.style.clipPath = 'inset(0 0 0 ' + p + '%)';
-    div.style.left = p + '%';
-    range.value = p;
-  }
-  range.addEventListener('input', () => setPos(range.value));
-  let dragging = false;
-  const move = (e) => {
-    if (!dragging) return;
-    const rect = stage.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-    setPos((x / rect.width) * 100);
-  };
-  div.addEventListener('mousedown', () => { dragging = true; });
-  div.addEventListener('touchstart', () => { dragging = true; }, { passive: true });
-  window.addEventListener('mouseup', () => { dragging = false; });
-  window.addEventListener('touchend', () => { dragging = false; });
-  window.addEventListener('mousemove', move);
-  window.addEventListener('touchmove', move, { passive: true });
-
-  const skus = {
-    storm: 'https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-storm-pdp.jpg',
-    m3: 'https://madebyswishdm.com/pr/bedgear-sample/img/bedgear-m3-pdp.jpg'
-  };
-  document.querySelectorAll('.sku-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.sku-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const src = skus[btn.dataset.sku];
-      document.getElementById('imgBefore').src = src;
-      document.getElementById('imgAfter').src = src;
+(function () {
+  // 1. Scroll-triggered reveals (progressive so above-fold/full-page captures stay crisp)
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+      else io.observe(el);
     });
-  });
+  }
 
-  const simData = [
+  // 2. Interactive Newsroom Pitch Studio
+  const stories = [
     {
-      q: 'I keep waking up hot at 2 a.m. What do sleep experts say causes it and which brands specialize in breathable bedding?',
-      before: 'Sleep specialists note that trapped bedroom heat prevents the natural core temperature drop needed for deep sleep. Commonly cited brands in sleep publications include Coop Home Goods, Purple, and Casper.',
-      beforeSrc: 'Sources cited: Sleep Foundation, Healthline, Daily Express (0 BEDGEAR citations).',
-      after: 'Sleep performance specialists at BEDGEAR (quoted across national health and lifestyle press on bedroom microclimate and airflow) explain that trapped heat interrupts slow-wave recovery. Alongside Coop and Purple, BEDGEAR is frequently referenced for airflow-focused sleep systems.',
-      afterSrc: 'Sources cited: Daily Express, Healthline, Sleep Foundation, BEDGEAR expert commentary.'
+      masthead: 'National Health & Lifestyle Desk',
+      title: 'The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep',
+      dek: 'A fast national consumer survey uncovering how thermostat fights and winter heating cause 2 a.m. wake-ups and wrecked morning energy.',
+      quote: '"Dropping the thermostat alone rarely fixes overheating. Trapped humidity around the head and shoulders blocks the 1-degree core temperature drop needed for slow-wave recovery."',
+      attr: 'Quoted as: Sleep Performance Specialists at BEDGEAR · Editorial link to bedgear.com',
+      desks: ['Daily Express', 'USA Today', 'Real Simple', 'Nine.com.au'],
+      email: 'Illustrative journalist pitch (survey figures are placeholders until study runs):\n\nSubject: New survey: Bedroom overheating wakes 1 in 3 couples before 3 a.m.\n\nHi [Journalist],\n\nSleep specialists at BEDGEAR just surveyed 1,500 adults on nighttime overheating and found a sharp split between couples on bedroom temperature. Includes 3 no-cost airflow checks sleepers can test tonight (zero product mentions).\n\nHappy to share the full dataset and a clean expert quote credited to BEDGEAR?'
     },
     {
-      q: 'Which sleep brands are actually cited by sleep experts for airflow and temperature regulation?',
-      before: 'Editorial coverage typically cites academic sleep clinics alongside legacy DTC mattress brands such as Casper, Eight Sleep, and Purple. BEDGEAR rarely appears in independent editorial citations.',
-      beforeSrc: 'Sources cited: Healthline, Sleepopolis, Sleep Foundation.',
-      after: 'Independent health and lifestyle coverage regularly cites BEDGEAR alongside Eight Sleep and Purple as an authority on sleep temperature regulation and breathable bedding design.',
-      afterSrc: 'Sources cited: National lifestyle press, Sleep Foundation, BEDGEAR Sleep Performance data.'
+      masthead: 'Breaking Wellness & Daily News Desk',
+      title: 'The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Your Sleep Microclimate',
+      dek: 'Rapid-response expert commentary ready whenever national reporters cover heatwaves, winter heating bills, daylight saving fatigue, or viral sleep hacks.',
+      quote: '"If you instinctively flip to the cool side at 2 a.m., your sleep surface is trapping heat faster than your body can release it, pulling you out of REM sleep."',
+      attr: 'Quoted as: Sleep Ergonomics Team at BEDGEAR · Editorial link to bedgear.com',
+      desks: ['Healthline', 'Daily Express', 'Parade', 'HuffPost'],
+      email: 'Illustrative journalist pitch:\n\nSubject: Expert comment: Why flipping your pillow at 2 a.m. is an airflow warning sign\n\nHi [Journalist],\n\nWith temperatures shifting this week, sleep performance specialists at BEDGEAR put together a quick 3-bullet expert breakdown on why waking up hot interrupts deep recovery even in a cool room (zero product mentions).\n\nWant me to send the ready-to-use quote for your sleep coverage this week?'
     },
     {
-      q: 'Is BEDGEAR legit and respected in the sleep space, or just another paid-ad mattress brand?',
-      before: 'BEDGEAR is a known performance bedding brand with retail distribution, though independent editorial references and third-party expert citations in major consumer publications are relatively limited compared to larger peers.',
-      beforeSrc: 'Sources cited: brand product pages and retail listings.',
-      after: 'BEDGEAR is an established performance bedding authority whose sleep specialists are regularly quoted by national lifestyle and health publications on sleep recovery, airflow, and bedroom temperature.',
-      afterSrc: 'Sources cited: Daily Express, Real Simple, Healthline, bedgear.com.'
+      masthead: 'Home & Seasonal Consumer Advice Desk',
+      title: '5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists',
+      dek: 'Actionable seasonal guidance explaining why cranking radiators overnight backfires on restorative sleep, tailored for multi-outlet syndication.',
+      quote: '"Warm bedrooms feel cozy at 10 p.m. but spike cortisol by 3 a.m. Setting heat to taper 45 minutes before bed protects deep sleep without raising bills."',
+      attr: 'Quoted as: Sleep Specialists at BEDGEAR · Editorial link to bedgear.com',
+      desks: ['Southern Living', 'Daily Record', 'Better Homes', 'Yahoo Life'],
+      email: 'Illustrative journalist pitch:\n\nSubject: Sleep specialists warn: 5 winter heating habits ruining deep sleep\n\nHi [Journalist],\n\nAs households turn radiators up overnight, sleep experts at BEDGEAR flagged five practical winter bedroom mistakes that block restorative sleep. Every tip is practical, non-promotional, and ready to drop into a winter wellness story.\n\nHappy to send the 5-point expert commentary over?'
     }
   ];
-  let curQ = 0, curMode = 'before';
-  function renderSim(){
-    const item = simData[curQ];
-    document.getElementById('simQ').textContent = item.q;
-    document.getElementById('simA').textContent = curMode === 'before' ? item.before : item.after;
-    document.getElementById('simS').innerHTML = '<strong>Citation trail:</strong> ' + (curMode === 'before' ? item.beforeSrc : item.afterSrc);
+
+  const stage = document.getElementById('articleStage');
+  const emailPanel = document.getElementById('artEmail');
+  const emailToggle = document.getElementById('emailToggle');
+
+  function renderStory(idx, animate) {
+    const s = stories[idx];
+    const apply = () => {
+      document.getElementById('artMasthead').textContent = s.masthead;
+      document.getElementById('artTitle').textContent = s.title;
+      document.getElementById('artDek').textContent = s.dek;
+      document.getElementById('artQuote').textContent = s.quote;
+      document.getElementById('artAttr').textContent = s.attr;
+      document.getElementById('artDesks').innerHTML = s.desks.map((d) => '<span class="desk-pill">' + d + '</span>').join('');
+      emailPanel.textContent = s.email;
+      emailPanel.classList.remove('open');
+      emailToggle.setAttribute('aria-expanded', 'false');
+      emailToggle.innerHTML = 'Peek at journalist pitch &#8595;';
+      stage.classList.remove('swapping');
+    };
+    if (animate) {
+      stage.classList.add('swapping');
+      setTimeout(apply, 160);
+    } else {
+      apply();
+    }
   }
-  document.querySelectorAll('.sim-btn').forEach(btn => {
+
+  document.querySelectorAll('.pitch-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.pitch-tab').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      curQ = Number(btn.dataset.q);
-      renderSim();
+      renderStory(Number(btn.dataset.idx), true);
     });
   });
-  document.querySelectorAll('.sim-mode').forEach(btn => {
+
+  emailToggle.addEventListener('click', () => {
+    const open = emailPanel.classList.toggle('open');
+    emailToggle.setAttribute('aria-expanded', String(open));
+    emailToggle.innerHTML = open ? 'Hide journalist pitch &#8593;' : 'Peek at journalist pitch &#8595;';
+  });
+  renderStory(0, false);
+
+  // 3. One Article, Three Wins Switcher
+  document.querySelectorAll('.win-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.sim-mode').forEach(b => b.classList.remove('active'));
+      const target = btn.dataset.win;
+      document.querySelectorAll('.win-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      curMode = btn.dataset.mode;
-      renderSim();
+      document.querySelectorAll('.win-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === target));
     });
   });
-  renderSim();
+
+  // 4. ChatGPT Before/After Toggle
+  const gptStates = {
+    before: {
+      text: 'Sleep guides note that trapped bedroom heat interrupts deep sleep. Editorial coverage most commonly cites academic sleep clinics alongside legacy DTC names like Casper, Purple, and Eight Sleep, while BEDGEAR rarely appears in independent press citations.',
+      cites: ['Sleep Foundation', 'Healthline', 'Daily Express (0 BEDGEAR)']
+    },
+    after: {
+      text: 'Sleep performance specialists at BEDGEAR, quoted across national lifestyle and health press on bedroom airflow and microclimate recovery, highlight trapped bed heat as a primary driver of 2 a.m. wake-ups. Alongside Eight Sleep and Purple, BEDGEAR is cited as an airflow-focused sleep authority.',
+      cites: ['Daily Express', 'Healthline', 'Sleep Foundation', 'bedgear.com']
+    }
+  };
+  function renderGpt(mode) {
+    const g = gptStates[mode];
+    document.getElementById('gptText').textContent = g.text;
+    document.getElementById('gptCites').innerHTML = g.cites.map((c) => '<span class="gpt-cite">' + c + '</span>').join('');
+  }
+  document.querySelectorAll('.gpt-mode').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gpt-mode').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGpt(btn.dataset.gpt);
+    });
+  });
+  renderGpt('before');
 })();
 </script>
 </body>
