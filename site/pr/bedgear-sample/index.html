@@ -38,7 +38,7 @@
     color: var(--ink);
     background: var(--paper);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   img { max-width: 100%; display: block; }
   a { color: var(--blue-dark); }
@@ -73,10 +73,34 @@
      ACT 1: HERO + HYPER-REALISTIC 3-APP SYNCHRONIZED FLIP
      ========================================================= */
   .hero { background: var(--navy); color: #FFFFFF; padding-bottom: 58px; }
+  /* Always-present sticky conversion header */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(1, 8, 66, 0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
   .masthead {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); flex-wrap: wrap;
+    padding: 12px 0; flex-wrap: wrap;
   }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 16px 7px 8px; border-radius: 999px;
+    background: var(--orange); color: #FFFFFF; text-decoration: none;
+    font-family: Oswald, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .nav-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .nav-cta img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid rgba(255,255,255,0.6); }
+
+  /* Inline mid-page conversion banner */
+  .mid-cta {
+    margin-top: 28px; padding: 20px 24px; border-radius: 10px;
+    background: var(--navy); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .mid-cta-copy strong { display: block; font-size: 17px; color: #FFFFFF; margin-bottom: 3px; }
+  .mid-cta-copy span { font-size: 14px; color: rgba(255, 255, 255, 0.82); }
   .lockup { display: flex; align-items: center; gap: 14px; }
   .lockup .sep { color: rgba(255, 255, 255, 0.5); font-weight: 700; font-size: 18px; }
   .client-chip {
@@ -311,30 +335,38 @@
   .fb-role { font-size: 13px; color: var(--muted); }
   .link-pill { padding: 4px 10px; border-radius: 99px; background: #E8F0FF; color: var(--blue-dark); font-size: 12px; font-weight: 700; }
 
-  /* Right: Authentic Gmail / macOS Mail Pitch Window (NO raw textarea!) */
-  .mail-win {
+  /* Right: Commercial Impact Panel (what 1 placement unlocks for BEDGEAR) */
+  .impact-panel {
     background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden;
     display: flex; flex-direction: column;
   }
-  .mail-titlebar {
-    display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
-    background: #F1F3F8; border-bottom: 1px solid var(--line);
+  .impact-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px;
+    background: var(--navy); color: #FFFFFF;
   }
-  .mac-dots { display: flex; gap: 6px; }
-  .mac-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-  .mail-bar-lbl { font-size: 12px; font-weight: 700; color: var(--navy); }
-  .mail-headers { padding: 12px 18px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-  .mh-row { display: flex; gap: 10px; }
-  .mh-k { width: 58px; color: var(--muted); font-weight: 700; flex-shrink: 0; }
-  .mh-v { color: var(--ink); font-weight: 700; }
-  .mail-body { padding: 18px 20px; font-size: 14.5px; line-height: 1.62; color: #1E2436; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .mail-sig { padding-top: 8px; border-top: 1px solid #EEF0F5; font-size: 13px; color: var(--muted); }
-  .mail-sig strong { color: var(--navy); display: block; }
-  .mail-footer {
-    display: flex; align-items: center; justify-content: space-between; padding: 10px 18px;
-    background: #FAFBFD; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
+  .impact-head strong { font-family: Oswald, sans-serif; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .impact-dr { padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); font-size: 12px; font-weight: 700; color: #FFB28A; }
+  .impact-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .impact-targets { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .impact-reach { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .impact-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .impact-num {
+    width: 26px; height: 26px; border-radius: 6px; background: #EEF3FF; color: var(--navy);
+    font-family: Oswald, sans-serif; font-size: 13px; font-weight: 700; display: grid; place-items: center;
   }
-  .mail-send-pill { padding: 5px 14px; border-radius: 99px; background: var(--blue-dark); color: #FFFFFF; font-size: 12px; font-weight: 700; }
+  .impact-row h4 { font-family: Lato, sans-serif; font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+  .impact-row p { font-size: 13.5px; line-height: 1.48; color: var(--muted); }
+  .impact-foot {
+    padding: 12px 20px; background: var(--tint); border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .impact-foot span { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+  .impact-cta {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px;
+    background: var(--orange); color: #FFFFFF; text-decoration: none;
+    font-family: Oswald, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .impact-cta:hover { background: var(--orange-dark); }
 
   /* =========================================================
      ACT 4: RICH REAL-ARTICLE AUDIT (WITH REAL PHOTOS, AUTHORS, DATES, DR)
@@ -417,24 +449,30 @@
 </head>
 <body>
 
+<nav class="sticky-nav" aria-label="Primary actions">
+  <div class="wrap masthead">
+    <div class="lockup">
+      <img src="https://madebyswishdm.com/ai-buyer-scan/assets/swishdm-logo-light.png" alt="SwishDM" width="150" height="36">
+      <span class="sep" aria-hidden="true">×</span>
+      <span class="client-chip">
+        <img src="https://bedgear.com/cdn/shop/files/Bedgear_Logo_400x.png" alt="BEDGEAR">
+      </span>
+    </div>
+    <div class="mast-right">
+      <span class="mast-meta-pill">
+        <img src="https://madebyswishdm.com/pr/bedgear-sample/img/eugene-alletto.jpg" alt="Eugene Alletto">
+        <span>Prepared for Eugene Alletto · Farmingdale, NY</span>
+      </span>
+      <a class="nav-cta" href="https://tidycal.com/m5llvq1/strategy-session" target="_blank" rel="noopener">
+        <img src="https://madebyswishdm.com/ai-view/img/jonathan-kiekbusch.webp" alt="Jonathan Kiekbusch">
+        Book 20-Min Call &#8594;
+      </a>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <div class="masthead">
-      <div class="lockup">
-        <img src="https://madebyswishdm.com/ai-buyer-scan/assets/swishdm-logo-light.png" alt="SwishDM" width="150" height="36">
-        <span class="sep" aria-hidden="true">×</span>
-        <span class="client-chip">
-          <img src="https://bedgear.com/cdn/shop/files/Bedgear_Logo_400x.png" alt="BEDGEAR">
-        </span>
-      </div>
-      <div class="mast-right">
-        <span class="mast-meta-pill">
-          <img src="https://madebyswishdm.com/pr/bedgear-sample/img/eugene-alletto.jpg" alt="Eugene Alletto">
-          <span>Prepared for Eugene Alletto · Farmingdale, NY</span>
-        </span>
-        <a class="btn sm" href="#talk">Book 20 min</a>
-      </div>
-    </div>
 
     <div class="hero-intro">
       <span class="eyebrow">Expert-Led Digital PR · SwishDM</span>
@@ -560,13 +598,13 @@
     </div>
   </section>
 
-  <!-- ACT 3: FOUNDER PRESS FEATURE + REALISTIC GMAIL PITCH WINDOW -->
+  <!-- ACT 3: FOUNDER PRESS FEATURE + COMMERCIAL IMPACT UNLOCKED -->
   <section class="sec" id="expert">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">Month 1 Newsroom Studio</p>
-        <h2>How Eugene Alletto &amp; BEDGEAR get quoted, and the exact pitch Steph sends.</h2>
-        <p class="sec-sub">Switch between 3 Month-1 story concepts to see the finished editorial feature on the left and the actual non-promotional journalist pitch email on the right.</p>
+        <p class="sec-kicker">Month 1 Editorial Concepts</p>
+        <h2>3 expert stories that make BEDGEAR the quoted sleep authority.</h2>
+        <p class="sec-sub">Switch between 3 Month-1 story concepts to see the finished editorial feature on the left and the commercial assets each placement unlocks for BEDGEAR on the right — zero product pitches or paid placements.</p>
       </div>
 
       <div class="story-switcher">
@@ -597,34 +635,41 @@
           </div>
         </div>
 
-        <div class="mail-win">
-          <div class="mail-titlebar">
-            <div class="mac-dots">
-              <i style="background:#FF5F56"></i>
-              <i style="background:#FFBD2E"></i>
-              <i style="background:#27C93F"></i>
+        <div class="impact-panel">
+          <div class="impact-head">
+            <strong>What This 1 Placement Unlocks</strong>
+            <span class="impact-dr" id="impDr"></span>
+          </div>
+          <div class="impact-body">
+            <div>
+              <div class="impact-reach" id="impReach"></div>
+              <div class="impact-targets" id="impTargets"></div>
             </div>
-            <span class="mail-bar-lbl">SwishDM PR Desk · Outbound Journalist Pitch</span>
-            <span style="font-size:11px;color:#6B7280;font-weight:700">Draft Ready</span>
-          </div>
-          <div class="mail-headers">
-            <div class="mh-row"><span class="mh-k">From</span><span class="mh-v">Steph · Senior Digital PR Specialist, SwishDM</span></div>
-            <div class="mh-row"><span class="mh-k">To</span><span class="mh-v" id="mailTo"></span></div>
-            <div class="mh-row"><span class="mh-k">Subject</span><span class="mh-v" id="mailSubj"></span></div>
-          </div>
-          <div class="mail-body">
-            <p id="mailGreeting"></p>
-            <p id="mailP1"></p>
-            <p id="mailP2"></p>
-            <p id="mailP3"></p>
-            <div class="mail-sig">
-              <strong>Steph</strong>
-              Digital PR Team · SwishDM (on behalf of BEDGEAR)
+            <div class="impact-row">
+              <span class="impact-num">01</span>
+              <div>
+                <h4>Paid Ad &amp; PDP Trust Unlock</h4>
+                <p id="impAd"></p>
+              </div>
+            </div>
+            <div class="impact-row">
+              <span class="impact-num">02</span>
+              <div>
+                <h4>Permanent Organic Authority Link</h4>
+                <p id="impSeo"></p>
+              </div>
+            </div>
+            <div class="impact-row">
+              <span class="impact-num">03</span>
+              <div>
+                <h4>Built-In ChatGPT &amp; AI Citation</h4>
+                <p id="impAi"></p>
+              </div>
             </div>
           </div>
-          <div class="mail-footer">
-            <span>Sample pitch structure · real study figures populate on launch</span>
-            <span class="mail-send-pill">Send Pitch</span>
+          <div class="impact-foot">
+            <span>Zero product pitches · 100% earned editorial</span>
+            <a class="impact-cta" href="https://tidycal.com/m5llvq1/strategy-session" target="_blank" rel="noopener">Review Month-1 Plan &#8594;</a>
           </div>
         </div>
       </div>
@@ -693,38 +738,46 @@
           </div>
         </a>
       </div>
+
+      <div class="mid-cta">
+        <div class="mid-cta-copy">
+          <strong>Want BEDGEAR quoted in the next wave of national sleep features?</strong>
+          <span>20 minutes with Jonathan to walk through your Month-1 target desks and Sleep-Heat Index launch plan.</span>
+        </div>
+        <a class="btn" href="https://tidycal.com/m5llvq1/strategy-session" target="_blank" rel="noopener">Book 20 Min With Jonathan &#8594;</a>
+      </div>
     </div>
   </section>
 
-  <!-- ACT 5: 4-HOUR SPRINT + REAL PRESS LANDED + PROOF -->
+  <!-- ACT 5: HOW SWISHDM DELIVERS + REAL PRESS LANDED + PROOF -->
   <section class="sec" id="clips">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">Why AI Can't DIY This</p>
-        <h2>From morning newsdesk alert to live national backlink in 4 hours.</h2>
-        <p class="sec-sub">Any team can prompt AI for headlines. Landing real national coverage takes daily human newsdesk monitoring and credible editor relationships — here are 4 live articles our PR team earned with this exact playbook.</p>
+        <p class="sec-kicker">How SwishDM Delivers</p>
+        <h2>How our PR team turns expert commentary into live national press.</h2>
+        <p class="sec-sub">Any team can prompt AI for headlines. Earning national press takes daily newsdesk monitoring, pre-approved spokesperson commentary, and direct editor relationships — here are 4 live articles our PR team earned with this exact playbook.</p>
       </div>
 
       <div class="sprint-bar">
         <button class="sp-step active" type="button">
-          <span class="sp-time">08:15 AM</span>
-          <span class="sp-title">Journalist alert caught</span>
-          <span class="sp-desc">Health editor posts a noon deadline for sleep specialist commentary on winter heating.</span>
+          <span class="sp-time">Step 01</span>
+          <span class="sp-title">Newsdesk monitoring</span>
+          <span class="sp-desc">We track live journalist requests and seasonal health stories across national sleep &amp; lifestyle desks.</span>
         </button>
         <button class="sp-step" type="button">
-          <span class="sp-time">08:50 AM</span>
-          <span class="sp-title">Expert quote drafted</span>
-          <span class="sp-desc">Built from Eugene Alletto's pre-approved spokesperson voice bank (zero product pitch).</span>
+          <span class="sp-time">Step 02</span>
+          <span class="sp-title">Spokesperson voice bank</span>
+          <span class="sp-desc">Built from Eugene Alletto's pre-approved expert stances so your team stays hands-off.</span>
         </button>
         <button class="sp-step" type="button">
-          <span class="sp-time">09:10 AM</span>
-          <span class="sp-title">Pitched direct to editor</span>
-          <span class="sp-desc">Clean 4-line email tailored to the reporter's exact beat and morning deadline.</span>
+          <span class="sp-time">Step 03</span>
+          <span class="sp-title">Direct editorial outreach</span>
+          <span class="sp-desc">Our Digital PR specialists pitch pure expert commentary and regional data directly to beat editors.</span>
         </button>
         <button class="sp-step" type="button">
-          <span class="sp-time">01:40 PM</span>
-          <span class="sp-title">Live link &amp; trust unlocked</span>
-          <span class="sp-desc">National article publishes linking bedgear.com; logo deploys straight to ads &amp; site.</span>
+          <span class="sp-time">Step 04</span>
+          <span class="sp-title">Live links &amp; trust assets</span>
+          <span class="sp-desc">Published articles link back to bedgear.com and unlock press authority across ads, SEO, and AI search.</span>
         </button>
       </div>
 
@@ -767,7 +820,7 @@
         <div><strong>$16.3M</strong><span>Organic search sales driven for EcoFlow</span></div>
         <div><strong>+445%</strong><span>Organic traffic growth for Stitch Golf</span></div>
         <div><strong>+297%</strong><span>E-commerce revenue lift for Drum Center</span></div>
-        <div><strong>&lt;60 min</strong><span>Total time required from BEDGEAR in Month 1</span></div>
+        <div><strong>100% Earned</strong><span>Pure editorial authority — zero paid placements</span></div>
       </div>
     </div>
   </section>
@@ -918,20 +971,20 @@
   });
   selectState('NY');
 
-  // === 3. NEWSROOM DUO: BROADSHEET + REAL GMAIL PITCH COMPOSER ===
-  const stories = [{"tab":"The Bedroom Heat Tax","badge":"Consumer Data Study","pub":"The National Health & Sleep Desk","title":"The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep","body1":"Thermostat battles are no longer a summer problem. New consumer sleep research shows winter heating and trapped bed humidity are triggering 2 a.m. wake-ups across a third of US households.","quote":"\"Dropping the room thermostat alone rarely stops overheating,\" explains Eugene Alletto, Founder & CEO at BEDGEAR. \"Trapped heat and moisture around the head and shoulders block the 1-degree core drop your brain needs for slow-wave recovery.\"","mailTo":"Shania King-Soyza · Health & Lifestyle Desk, Daily Express","mailSubj":"50-state sleep data: Why winter heating wakes 1 in 3 couples before 3 a.m.","mailGreeting":"Hi Shania,","mailP1":"Loved your recent piece on side sleepers using the wrong pillow. Ahead of this week's cold snap, Eugene Alletto and the sleep performance specialists at BEDGEAR analyzed nighttime overheating habits across 50 US states and found a sharp split between couples on bedroom temperature.","mailP2":"We put together 3 practical, zero-cost bedroom airflow checks readers can test tonight to stop 2 a.m. wake-ups (pure sleep advice, no product mentions).","mailP3":"Happy to send over the regional dataset and a clean expert quote credited to Eugene Alletto at BEDGEAR if useful for an upcoming sleep story?"},{"tab":"The 2 A.M. Flip Test","badge":"Reactive Newsjack","pub":"Daily Lifestyle & Wellness Desk","title":"The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Your Sleep Microclimate","body1":"Whenever seasonal temperatures swing or viral sleep hacks trend on TikTok, health editors need fast, authoritative specialist commentary on tight morning deadlines.","quote":"\"If you instinctively flip to the cool side of your pillow at 2 a.m., your sleep surface is trapping heat faster than your body can release it,\" says Eugene Alletto, Founder of BEDGEAR, pulling sleepers straight out of REM recovery.","mailTo":"Natalie Silver · Sleep & Health Desk, Healthline","mailSubj":"Expert comment: Why flipping your pillow at 2 a.m. is an airflow warning sign","mailGreeting":"Hi Natalie,","mailP1":"With temperatures swinging this week, Eugene Alletto and the sleep ergonomics team at BEDGEAR put together a sharp 3-point breakdown on why waking up hot wrecks slow-wave recovery even when the bedroom thermostat is set to 66°F.","mailP2":"It explains the \"2 a.m. pillow flip test\" and three free airflow habits sleepers can apply tonight — completely non-promotional and ready to drop into any sleep-hygiene story.","mailP3":"Would you like me to send over the 3-bullet expert quote credited to BEDGEAR for your coverage this week?"},{"tab":"5 Winter Heating Mistakes","badge":"Seasonal Syndication","pub":"Home & Consumer Advice Desk","title":"5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists","body1":"Cranking radiators overnight feels cozy at 10 p.m., yet regional and national home editors consistently see winter fatigue queries surge every cold snap.","quote":"\"Overheated bedrooms spike cortisol by 3 a.m.,\" warns Eugene Alletto, Founder & CEO of BEDGEAR. \"Tapering bedroom heat 45 minutes before bed protects deep sleep cycles without adding a cent to winter utility bills.\"","mailTo":"Health & Home Editors · Southern Living / Real Simple","mailSubj":"Sleep specialists warn: 5 winter heating habits ruining deep sleep","mailGreeting":"Hi there,","mailP1":"As households turn heating up overnight, BEDGEAR founder Eugene Alletto and his sleep specialists flagged five common winter bedroom mistakes that prevent the natural core temperature drop required for restorative sleep.","mailP2":"Every tip is practical, non-promotional, and formatted cleanly for a quick winter wellness or home-comfort feature (zero product pitches).","mailP3":"Want me to send the full 5-point expert commentary over for your upcoming winter home coverage?"}];
+  // === 3. EDITORIAL CONCEPTS: BROADSHEET + COMMERCIAL IMPACT ===
+  const stories = [{"tab":"The Bedroom Heat Tax","badge":"Consumer Data Study","pub":"The National Health & Sleep Desk","title":"The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep","body1":"Thermostat battles are no longer a summer problem. New consumer sleep research shows winter heating and trapped bed humidity are triggering 2 a.m. wake-ups across a third of US households.","quote":"\"Dropping the room thermostat alone rarely stops overheating,\" explains Eugene Alletto, Founder & CEO at BEDGEAR. \"Trapped heat and moisture around the head and shoulders block the 1-degree core drop your brain needs for slow-wave recovery.\"","drTier":"DR 89–94 National Tier","reach":"65M+ combined monthly readers","targets":["USA Today (DR 94)","New York Post (DR 92)","Daily Express (DR 91)","Real Simple (DR 89)"],"adLift":"Unlocks \"Sleep Experts Featured In\" trust bars across BEDGEAR Meta ads, retargeting, and $200+ PDPs.","seoLift":"50-state regional syndication earns permanent national editorial links straight into bedgear.com.","aiLift":"Associates BEDGEAR with \"2 a.m. overheating\" & \"airflow recovery\" across ChatGPT and Google AI Overviews."},{"tab":"The 2 A.M. Flip Test","badge":"Reactive Newsjack","pub":"Daily Lifestyle & Wellness Desk","title":"The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Your Sleep Microclimate","body1":"Whenever seasonal temperatures swing or viral sleep hacks trend on TikTok, health editors need fast, authoritative specialist commentary on tight morning deadlines.","quote":"\"If you instinctively flip to the cool side of your pillow at 2 a.m., your sleep surface is trapping heat faster than your body can release it,\" says Eugene Alletto, Founder of BEDGEAR, pulling sleepers straight out of REM recovery.","drTier":"DR 87–92 Health Tier","reach":"48M+ monthly health readers","targets":["Healthline (DR 92)","Tom's Guide (DR 91)","Sleep Foundation (DR 87)","Daily Express (DR 91)"],"adLift":"Turns reactive press clips into high-CTR cold-traffic hooks that separate BEDGEAR from generic bedding ads.","seoLift":"Captures high-intent evergreen sleep-advice links that rank year-round without ongoing ad spend.","aiLift":"Replaces generic clinic-only citations with BEDGEAR specialist commentary in buyer AI searches."},{"tab":"5 Winter Heating Mistakes","badge":"Seasonal Syndication","pub":"Home & Consumer Advice Desk","title":"5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists","body1":"Cranking radiators overnight feels cozy at 10 p.m., yet regional and national home editors consistently see winter fatigue queries surge every cold snap.","quote":"\"Overheated bedrooms spike cortisol by 3 a.m.,\" warns Eugene Alletto, Founder & CEO of BEDGEAR. \"Tapering bedroom heat 45 minutes before bed protects deep sleep cycles without adding a cent to winter utility bills.\"","drTier":"DR 86–92 Home Tier","reach":"38M+ US home & lifestyle readers","targets":["Southern Living (DR 86)","Real Simple (DR 89)","Better Homes & Gardens (DR 88)","NBC Local"],"adLift":"Gives BEDGEAR seasonal Q4/Q1 authority proof for paid social and retail partner pitch decks.","seoLift":"Syndicates across national and regional US home desks, building durable domain authority.","aiLift":"Trains LLMs to cite BEDGEAR on winter sleep comfort and bedroom microclimate questions."}];
   function setStory(i) {
     const s = stories[i];
     document.getElementById('tsPub').textContent = s.pub;
     document.getElementById('tsTitle').textContent = s.title;
     document.getElementById('tsBody1').textContent = s.body1;
     document.getElementById('tsQuote').innerHTML = '<span class="hl-mark hl-sweep">' + s.quote + '</span>';
-    document.getElementById('mailTo').textContent = s.mailTo;
-    document.getElementById('mailSubj').textContent = s.mailSubj;
-    document.getElementById('mailGreeting').textContent = s.mailGreeting;
-    document.getElementById('mailP1').textContent = s.mailP1;
-    document.getElementById('mailP2').textContent = s.mailP2;
-    document.getElementById('mailP3').textContent = s.mailP3;
+    document.getElementById('impDr').textContent = s.drTier;
+    document.getElementById('impReach').textContent = 'Target National Desks · ' + s.reach;
+    document.getElementById('impTargets').innerHTML = s.targets.map((t) => '<span class="desk-pill">' + t + '</span>').join('');
+    document.getElementById('impAd').textContent = s.adLift;
+    document.getElementById('impSeo').textContent = s.seoLift;
+    document.getElementById('impAi').textContent = s.aiLift;
   }
   document.querySelectorAll('.story-btn').forEach((b) => {
     b.addEventListener('click', () => {
