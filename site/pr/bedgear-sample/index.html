@@ -300,45 +300,98 @@
   .desk-pill { padding: 4px 10px; border-radius: 99px; background: #FFFFFF; border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--navy); }
 
   /* =========================================================
-     ACT 3: FOUNDER PRESS FEATURE + REAL GMAIL PITCH COMPOSER
+     ACT 3: HYPER-REALISTIC PUBLICATION MOCKUP + VISUAL PAYOFF STACK
      ========================================================= */
-  .story-switcher { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .story-switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
   .story-btn {
-    padding: 10px 16px; border-radius: 6px; border: 1px solid var(--line-strong); background: #FFFFFF;
-    font-family: Oswald, sans-serif; font-size: 15px; font-weight: 600; color: var(--navy); cursor: pointer;
+    text-align: left; padding: 15px 18px; border-radius: 10px;
+    border: 1.5px solid var(--line-strong); background: #FFFFFF; cursor: pointer;
+    transition: transform 0.22s var(--ease), border-color 0.2s ease, background 0.22s ease, box-shadow 0.22s ease;
   }
-  .story-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .story-btn:hover { transform: translateY(-2px); border-color: var(--navy); box-shadow: 0 8px 20px rgba(1, 13, 104, 0.08); }
+  .story-btn .sb-type {
+    display: block; font-family: Oswald, sans-serif; font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-dark); margin-bottom: 4px;
+  }
+  .story-btn .sb-title { display: block; font-family: Oswald, sans-serif; font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.2; }
+  .story-btn .sb-sub { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 5px; }
+  .story-btn.active { background: var(--navy); border-color: var(--navy); box-shadow: 0 12px 26px rgba(1, 13, 104, 0.22); }
+  .story-btn.active .sb-type { color: #FFB38A; }
+  .story-btn.active .sb-title { color: #FFFFFF; }
+  .story-btn.active .sb-sub { color: rgba(255, 255, 255, 0.78); }
 
-  .newsroom-duo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: stretch; }
+  .newsroom-duo { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 24px; align-items: stretch; }
 
-  /* Left: Broadsheet Feature with REAL Eugene Alletto photo */
-  .tearsheet {
-    background: var(--newsprint); border: 1px solid var(--line-strong); border-radius: 10px;
-    padding: 24px 26px; display: flex; flex-direction: column;
+  /* Smooth transition animations */
+  @keyframes panelLift {
+    from { opacity: 0; transform: translateY(10px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .ts-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-  .ts-pub { font-family: Newsreader, Georgia, serif; font-size: 18px; font-weight: 600; color: var(--ink); }
-  .ts-stamp {
-    font-family: Oswald, sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--orange-dark); border: 1.5px solid var(--orange-dark);
-    padding: 3px 9px; border-radius: 3px; white-space: nowrap;
+  .anim-swap { animation: panelLift 0.34s var(--ease) both; }
+  @keyframes cardFlipPop {
+    0% { opacity: 0.35; transform: translateY(10px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .ts-h { font-family: Newsreader, Georgia, serif; font-size: 25px; line-height: 1.32; font-weight: 600; color: var(--ink); margin: 16px 0 12px; }
-  .ts-copy { font-family: Newsreader, Georgia, serif; font-size: 15.5px; line-height: 1.58; color: #26304D; margin-bottom: 12px; }
+  .tri-pop { animation: cardFlipPop 0.38s var(--ease) both; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-swap, .tri-pop { animation: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* Left: Hyper-realistic Live Publication Browser Mockup */
+  .pub-browser {
+    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(1, 13, 104, 0.08); display: flex; flex-direction: column;
+  }
+  .pb-chrome {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 14px; background: #F1F3F8; border-bottom: 1px solid var(--line);
+  }
+  .pb-dots { display: flex; gap: 6px; flex-shrink: 0; }
+  .pb-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .pb-url {
+    flex: 1; max-width: 340px; display: flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 99px; background: #FFFFFF; border: 1px solid #DCE2EE;
+    font-size: 11.5px; color: #4A5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pb-url img { width: 13px; height: 13px; border-radius: 2px; flex-shrink: 0; }
+  .pb-badge {
+    font-family: Oswald, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--orange-dark); background: #FDECE6; padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+  }
+  .pb-masthead {
+    display: flex; align-items: center; justify-content: space-between; padding: 10px 22px;
+    border-bottom: 1px solid #E8ECF4; background: #FAFBFD;
+  }
+  .pb-pub-lockup { display: flex; align-items: center; gap: 8px; font-family: Newsreader, Georgia, serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .pb-pub-lockup img { width: 18px; height: 18px; border-radius: 3px; }
+  .pb-byline { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .pb-hero-wrap { position: relative; height: 168px; overflow: hidden; background: var(--tint); }
+  .pb-hero-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pb-hero-cap {
+    position: absolute; bottom: 8px; right: 10px; padding: 3px 8px; border-radius: 4px;
+    background: rgba(15, 23, 54, 0.72); color: #FFFFFF; font-size: 10.5px; font-weight: 700;
+  }
+  .pb-article { padding: 18px 22px 20px; display: flex; flex-direction: column; flex: 1; }
+  .ts-h { font-family: Newsreader, Georgia, serif; font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+  .ts-copy { font-family: Newsreader, Georgia, serif; font-size: 14.5px; line-height: 1.56; color: #26304D; margin-bottom: 10px; }
+  .art-link { color: var(--blue-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .founder-byline {
     margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; background: var(--tint); border: 1px solid var(--line); border-radius: 8px;
   }
-  .fb-left { display: flex; align-items: center; gap: 12px; }
-  .fb-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--navy); flex-shrink: 0; }
-  .fb-name { font-weight: 900; font-size: 15px; color: var(--navy); }
-  .fb-role { font-size: 13px; color: var(--muted); }
+  .fb-left { display: flex; align-items: center; gap: 10px; }
+  .fb-photo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--navy); flex-shrink: 0; }
+  .fb-name { font-weight: 900; font-size: 14px; color: var(--navy); }
+  .fb-role { font-size: 12px; color: var(--muted); }
   .link-pill { padding: 4px 10px; border-radius: 99px; background: #E8F0FF; color: var(--blue-dark); font-size: 12px; font-weight: 700; }
 
-  /* Right: Commercial Impact Panel (what 1 placement unlocks for BEDGEAR) */
+  /* Right: Zero-Clutter Visual Payoff Stack */
   .impact-panel {
-    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden;
-    display: flex; flex-direction: column;
+    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(1, 13, 104, 0.08); display: flex; flex-direction: column;
   }
   .impact-head {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px;
@@ -347,26 +400,57 @@
   .impact-head strong { font-family: Oswald, sans-serif; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; }
   .impact-dr { padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); font-size: 12px; font-weight: 700; color: #FFB28A; }
   .impact-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-  .impact-targets { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .impact-reach { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-  .impact-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
-  .impact-num {
-    width: 26px; height: 26px; border-radius: 6px; background: #EEF3FF; color: var(--navy);
-    font-family: Oswald, sans-serif; font-size: 13px; font-weight: 700; display: grid; place-items: center;
+  .what-box {
+    padding: 11px 14px; border-radius: 8px; background: var(--tint); border-left: 3px solid var(--orange);
+    font-size: 13.5px; line-height: 1.48; color: var(--ink);
   }
-  .impact-row h4 { font-family: Lato, sans-serif; font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
-  .impact-row p { font-size: 13.5px; line-height: 1.48; color: var(--muted); }
+  .what-box b { color: var(--navy); }
+  .payoff-tile {
+    padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line); background: #FFFFFF;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .payoff-tile:hover { border-color: var(--navy); transform: translateX(2px); }
+  .pt-label {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11px; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .pt-label b { color: var(--navy); }
+  /* Visual 1: Live Trust Bar Preview */
+  .mini-trust-bar {
+    background: linear-gradient(135deg, #010842, #010D68); color: #FFFFFF;
+    border-radius: 6px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .mini-trust-bar span { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #FFB38A; font-weight: 700; }
+  .mini-trust-logos { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: Oswald, sans-serif; font-size: 13px; letter-spacing: 0.05em; }
+  /* Visual 2: Authority Link Diagram */
+  .link-diagram {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 7px; background: #F5F8FF; border: 1px solid #D6E4FF;
+  }
+  .ld-node { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; color: var(--navy); }
+  .ld-node img { width: 16px; height: 16px; border-radius: 3px; }
+  .ld-arrow {
+    flex: 1; text-align: center; font-size: 11px; font-weight: 700; color: var(--blue-dark);
+    border-bottom: 1.5px dashed #8BB4FA; padding-bottom: 2px; margin: 0 4px;
+  }
+  /* Visual 3: Mini ChatGPT Citation Chip */
+  .ai-chip-preview {
+    display: flex; align-items: center; gap: 10px; padding: 8px 11px;
+    border-radius: 7px; background: #F3FAF6; border: 1px solid #BCE5CE; font-size: 12.5px; color: #0B5D38;
+  }
+  .ai-chip-preview strong { color: #094D2E; }
   .impact-foot {
-    padding: 12px 20px; background: var(--tint); border-top: 1px solid var(--line);
+    padding: 13px 20px; background: var(--tint); border-top: 1px solid var(--line);
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .impact-foot span { font-size: 12.5px; font-weight: 700; color: var(--navy); }
   .impact-cta {
-    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 6px;
     background: var(--orange); color: #FFFFFF; text-decoration: none;
     font-family: Oswald, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: background 0.18s ease, transform 0.18s ease;
   }
-  .impact-cta:hover { background: var(--orange-dark); }
+  .impact-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
 
   /* =========================================================
      ACT 4: RICH REAL-ARTICLE AUDIT (WITH REAL PHOTOS, AUTHORS, DATES, DR)
@@ -440,7 +524,7 @@
   .close-copy p { font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, 0.86); margin: 14px 0 24px; max-width: 52ch; }
 
   @media (max-width: 1020px) {
-    .tri-stage, .map-studio, .newsroom-duo, .audit-grid, .sprint-bar, .press-wall, .proof-strip, .close-grid { grid-template-columns: 1fr; }
+    .tri-stage, .map-studio, .story-switcher, .newsroom-duo, .audit-grid, .sprint-bar, .press-wall, .proof-strip, .close-grid { grid-template-columns: 1fr; }
     .audit-card { grid-template-columns: 1fr; }
     .audit-thumb { height: 160px; }
     .close-photo { max-width: 200px; }
@@ -598,77 +682,110 @@
     </div>
   </section>
 
-  <!-- ACT 3: FOUNDER PRESS FEATURE + COMMERCIAL IMPACT UNLOCKED -->
-  <section class="sec" id="expert">
+  <!-- ACT 3: HYPER-REALISTIC PUBLICATION MOCKUP + VISUAL PAYOFF STACK -->
+  <section class="sec reveal" id="expert">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">Month 1 Editorial Concepts</p>
-        <h2>3 expert stories that make BEDGEAR the quoted sleep authority.</h2>
-        <p class="sec-sub">Switch between 3 Month-1 story concepts to see the finished editorial feature on the left and the commercial assets each placement unlocks for BEDGEAR on the right — zero product pitches or paid placements.</p>
+        <h2>3 ways BEDGEAR earns national press — without pitching a single product.</h2>
+        <p class="sec-sub">Pick any Month-1 placement type below to preview how the finished article looks live on the left, and the exact trust, Google, and AI assets it unlocks on the right.</p>
       </div>
 
       <div class="story-switcher">
-        <button class="story-btn active" type="button" data-story="0">1 · The Bedroom Heat Tax (Data Study)</button>
-        <button class="story-btn" type="button" data-story="1">2 · The 2 A.M. Flip Test (Reactive)</button>
-        <button class="story-btn" type="button" data-story="2">3 · 5 Winter Heating Mistakes (Seasonal)</button>
+        <button class="story-btn active" type="button" data-story="0">
+          <span class="sb-type">01 · National Data Study</span>
+          <span class="sb-title">The Bedroom Heat Tax</span>
+          <span class="sb-sub">Original 50-state study pitched to national &amp; local news</span>
+        </button>
+        <button class="story-btn" type="button" data-story="1">
+          <span class="sb-type">02 · Reactive Comment</span>
+          <span class="sb-title">The 2 A.M. Flip Test</span>
+          <span class="sb-sub">Fast specialist quotes inside trending health stories</span>
+        </button>
+        <button class="story-btn" type="button" data-story="2">
+          <span class="sb-type">03 · Seasonal Feature</span>
+          <span class="sb-title">5 Winter Heating Mistakes</span>
+          <span class="sb-sub">Evergreen advice guides shoppers search every year</span>
+        </button>
       </div>
 
       <div class="newsroom-duo">
-        <div class="tearsheet">
-          <div class="ts-top">
-            <span class="ts-pub" id="tsPub"></span>
-            <span class="ts-stamp">Expert Quote · Zero Product Pitch</span>
-          </div>
-          <h3 class="ts-h" id="tsTitle"></h3>
-          <p class="ts-copy" id="tsBody1"></p>
-          <p class="ts-copy" id="tsQuote"></p>
-
-          <div class="founder-byline">
-            <div class="fb-left">
-              <img class="fb-photo" src="https://madebyswishdm.com/pr/bedgear-sample/img/eugene-alletto.jpg" alt="Eugene Alletto, Founder &amp; CEO of BEDGEAR">
-              <div>
-                <div class="fb-name">Eugene Alletto · Founder &amp; CEO, BEDGEAR</div>
-                <div class="fb-role">Quoted as Category Sleep Authority · Concept Preview</div>
-              </div>
+        <div class="pub-browser" id="pubBrowser">
+          <div class="pb-chrome">
+            <div class="pb-dots">
+              <i style="background:#FF5F56"></i>
+              <i style="background:#FFBD2E"></i>
+              <i style="background:#27C93F"></i>
             </div>
-            <span class="link-pill">&#8599; bedgear.com</span>
+            <div class="pb-url">
+              <img id="pbFav" src="https://www.google.com/s2/favicons?domain=usatoday.com&amp;sz=32" alt="">
+              <span id="pbUrl">usatoday.com/life/health/bedroom-heat-tax-study</span>
+            </div>
+            <span class="pb-badge">Earned Editorial</span>
+          </div>
+          <div class="pb-masthead">
+            <div class="pb-pub-lockup">
+              <img id="pbPubFav" src="https://www.google.com/s2/favicons?domain=usatoday.com&amp;sz=64" alt="">
+              <span id="tsPub"></span>
+            </div>
+            <span class="pb-byline" id="pbByline"></span>
+          </div>
+          <div class="pb-hero-wrap">
+            <img id="pbHeroImg" src="https://www.sleepfoundation.org/wp-content/uploads/2020/10/Best-Temperature-for-Sleep.jpg" alt="Editorial feature preview" referrerpolicy="no-referrer">
+            <span class="pb-hero-cap">Concept Preview · Zero Product Placement</span>
+          </div>
+          <div class="pb-article">
+            <h3 class="ts-h" id="tsTitle"></h3>
+            <p class="ts-copy" id="tsBody1"></p>
+            <p class="ts-copy" id="tsQuote"></p>
+            <div class="founder-byline">
+              <div class="fb-left">
+                <img class="fb-photo" src="https://madebyswishdm.com/pr/bedgear-sample/img/eugene-alletto.jpg" alt="Eugene Alletto, Founder &amp; CEO of BEDGEAR">
+                <div>
+                  <div class="fb-name">Eugene Alletto · Founder &amp; CEO, BEDGEAR</div>
+                  <div class="fb-role">Quoted as Category Sleep Authority</div>
+                </div>
+              </div>
+              <span class="link-pill">&#8599; bedgear.com</span>
+            </div>
           </div>
         </div>
 
-        <div class="impact-panel">
+        <div class="impact-panel" id="impactPanel">
           <div class="impact-head">
-            <strong>What This 1 Placement Unlocks</strong>
+            <strong>What This Placement Unlocks</strong>
             <span class="impact-dr" id="impDr"></span>
           </div>
           <div class="impact-body">
-            <div>
-              <div class="impact-reach" id="impReach"></div>
-              <div class="impact-targets" id="impTargets"></div>
-            </div>
-            <div class="impact-row">
-              <span class="impact-num">01</span>
-              <div>
-                <h4>Paid Ad &amp; Product-Page Trust</h4>
-                <p id="impAd"></p>
+            <div class="what-box" id="impWhat"></div>
+
+            <div class="payoff-tile">
+              <div class="pt-label"><b>01 · Ad &amp; Site Trust Bar</b><span id="impReach">65M+ monthly readers</span></div>
+              <div class="mini-trust-bar">
+                <span>Sleep Experts Featured In</span>
+                <div class="mini-trust-logos" id="impLogos"></div>
               </div>
             </div>
-            <div class="impact-row">
-              <span class="impact-num">02</span>
-              <div>
-                <h4>Permanent Organic Authority Link</h4>
-                <p id="impSeo"></p>
+
+            <div class="payoff-tile">
+              <div class="pt-label"><b>02 · Permanent Editorial Link</b><span>Compounds Google authority</span></div>
+              <div class="link-diagram">
+                <span class="ld-node"><img id="ldFav" src="https://www.google.com/s2/favicons?domain=usatoday.com&amp;sz=32" alt=""><span id="ldOutlet">USA Today (DR 94)</span></span>
+                <span class="ld-arrow">Editorial Link &#8594;</span>
+                <span class="ld-node">bedgear.com</span>
               </div>
             </div>
-            <div class="impact-row">
-              <span class="impact-num">03</span>
-              <div>
-                <h4>Built-In ChatGPT &amp; AI Citation</h4>
-                <p id="impAi"></p>
+
+            <div class="payoff-tile">
+              <div class="pt-label"><b>03 · Built-In ChatGPT &amp; AI Citation</b><span>Zero ad spend required</span></div>
+              <div class="ai-chip-preview">
+                <span id="impAiIcon"></span>
+                <div>ChatGPT &amp; Google AI cite <strong>BEDGEAR</strong> for <span id="impAiQuery"></span></div>
               </div>
             </div>
           </div>
           <div class="impact-foot">
-            <span>Zero product pitches · 100% earned editorial</span>
+            <span>100% earned editorial · Zero paid placements</span>
             <a class="impact-cta" href="https://tidycal.com/m5llvq1/strategy-session" target="_blank" rel="noopener">Review Month-1 Plan &#8594;</a>
           </div>
         </div>
@@ -923,13 +1040,47 @@
     }
   };
 
+  function animateNum(el, target, suffix) {
+    const start = Math.max(0, Math.round(target * 0.45));
+    const dur = 360;
+    const t0 = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(start + (target - start) * eased);
+      el.textContent = val.toLocaleString() + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  let firstTri = true;
   function setTri(mode) {
     const d = triContent[mode];
     const setBadge = (id, pair) => { const el = document.getElementById(id); el.textContent = pair[0]; el.className = 'status-pill ' + pair[1]; };
     setBadge('s1Badge', d.b1); setBadge('s2Badge', d.b2); setBadge('s3Badge', d.b3);
-    document.getElementById('s1Body').innerHTML = d.s1;
-    document.getElementById('s2Body').innerHTML = d.s2;
-    document.getElementById('s3Body').innerHTML = d.s3;
+    const bodies = [
+      [document.getElementById('s1Body'), d.s1],
+      [document.getElementById('s2Body'), d.s2],
+      [document.getElementById('s3Body'), d.s3]
+    ];
+    bodies.forEach(([el, html], idx) => {
+      el.innerHTML = html;
+      if (!firstTri) {
+        const card = el.closest('.app-card');
+        if (card) {
+          card.classList.remove('tri-pop');
+          void card.offsetWidth;
+          card.style.animationDelay = (idx * 85) + 'ms';
+          card.classList.add('tri-pop');
+        }
+      }
+    });
+    if (!firstTri && mode === 'after') {
+      const likesEl = document.querySelector('#s1Body .ig-likes');
+      if (likesEl) animateNum(likesEl, 2419, ' likes');
+    }
+    firstTri = false;
     document.getElementById('flipHint').textContent = mode === 'today' ? '← Click "90 Days With SwishDM PR" to see all 3 transform' : '✓ Showing Paid Ads, Google & ChatGPT transformed together';
   }
   document.querySelectorAll('.flip-btn').forEach((btn) => {
@@ -961,31 +1112,55 @@
     };
     document.getElementById('lcState').textContent = hs.city === name ? name : (hs.city + ', ' + abbr);
     document.getElementById('lcRank').textContent = '#' + rank + ' in US';
-    document.getElementById('lcScore').textContent = score + ' / 100';
+    animateNum(document.getElementById('lcScore'), Number(score), ' / 100');
     document.getElementById('lcReach').textContent = hs.reach;
     document.getElementById('lcHeadline').textContent = 'Why ' + hs.city + ' Ranks #' + rank + ' in America for 2 A.M. Sleep Overheating, According to Sleep Specialists';
     document.getElementById('lcQuote').innerHTML = '<span class="hl-mark hl-sweep">"In ' + hs.city + ', ' + hs.driver + ' stops core body temperature from dropping during deep sleep,"</span> says Eugene Alletto, Founder of BEDGEAR (bedgear.com).';
     document.getElementById('lcDesks').innerHTML = hs.desks.map((d) => '<span class="desk-pill">' + d + '</span>').join('');
+    const card = document.querySelector('.local-card');
+    if (card) { card.classList.remove('anim-swap'); void card.offsetWidth; card.classList.add('anim-swap'); }
   }
   document.querySelectorAll('.st-path, .map-pin, .city-chip').forEach((node) => {
     node.addEventListener('click', () => selectState(node.dataset.st));
   });
   selectState('NY');
 
-  // === 3. EDITORIAL CONCEPTS: BROADSHEET + COMMERCIAL IMPACT ===
-  const stories = [{"tab":"The Bedroom Heat Tax","badge":"Consumer Data Study","pub":"The National Health & Sleep Desk","title":"The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep","body1":"Thermostat battles are no longer a summer problem. New consumer sleep research shows winter heating and trapped bed humidity are triggering 2 a.m. wake-ups across a third of US households.","quote":"\"Dropping the room thermostat alone rarely stops overheating,\" explains Eugene Alletto, Founder & CEO at BEDGEAR. \"Trapped heat and moisture around the head and shoulders block the 1-degree core drop your brain needs for slow-wave recovery.\"","drTier":"National Press Tier (DR 89–94)","reach":"65M+ combined monthly readers","targets":["USA Today (DR 94)","New York Post (DR 92)","Daily Express (DR 91)","Real Simple (DR 89)"],"adLift":"Unlocks \"Sleep Experts Featured In\" trust bars across BEDGEAR Meta ads, retargeting, and $200+ product pages.","seoLift":"State-by-state press pickup earns permanent national editorial links straight into bedgear.com.","aiLift":"Associates BEDGEAR with \"2 a.m. overheating\" & \"airflow recovery\" across ChatGPT and Google AI Overviews."},{"tab":"The 2 A.M. Flip Test","badge":"Reactive Newsjack","pub":"Daily Lifestyle & Wellness Desk","title":"The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Your Sleep Microclimate","body1":"Whenever seasonal temperatures swing or viral sleep hacks trend on TikTok, health editors need fast, authoritative specialist commentary on tight morning deadlines.","quote":"\"If you instinctively flip to the cool side of your pillow at 2 a.m., your sleep surface is trapping heat faster than your body can release it,\" says Eugene Alletto, Founder of BEDGEAR, pulling sleepers straight out of REM recovery.","drTier":"Health Press Tier (DR 87–92)","reach":"48M+ monthly health readers","targets":["Healthline (DR 92)","Tom's Guide (DR 91)","Sleep Foundation (DR 87)","Daily Express (DR 91)"],"adLift":"Turns reactive press clips into high-CTR cold-traffic hooks that separate BEDGEAR from generic bedding ads.","seoLift":"Captures high-intent evergreen sleep-advice links that rank year-round without ongoing ad spend.","aiLift":"Replaces generic clinic-only citations with BEDGEAR specialist commentary in buyer AI searches."},{"tab":"5 Winter Heating Mistakes","badge":"Seasonal Syndication","pub":"Home & Consumer Advice Desk","title":"5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists","body1":"Cranking radiators overnight feels cozy at 10 p.m., yet regional and national home editors consistently see winter fatigue queries surge every cold snap.","quote":"\"Overheated bedrooms spike cortisol by 3 a.m.,\" warns Eugene Alletto, Founder & CEO of BEDGEAR. \"Tapering bedroom heat 45 minutes before bed protects deep sleep cycles without adding a cent to winter utility bills.\"","drTier":"Home Press Tier (DR 86–92)","reach":"38M+ US home & lifestyle readers","targets":["Southern Living (DR 86)","Real Simple (DR 89)","Better Homes & Gardens (DR 88)","NBC Local"],"adLift":"Gives BEDGEAR seasonal Q4/Q1 authority proof for paid social and retail partner pitch decks.","seoLift":"Picks up across national and regional US home desks, building durable domain authority.","aiLift":"Trains ChatGPT & Google AI to cite BEDGEAR on winter sleep comfort and overheating questions."}];
+  // === 3. HYPER-REALISTIC PUBLICATION MOCKUP + VISUAL PAYOFF STACK ===
+  const stories = [{"typeTag":"01 · National Data Study","tab":"The Bedroom Heat Tax","tabSub":"Original 50-state study pitched to national & local news","url":"usatoday.com/life/health/bedroom-heat-tax-study","domain":"usatoday.com","pub":"USA Today · Health & Sleep","byline":"Health & Consumer Desk · 4 min read","heroImg":"https://www.sleepfoundation.org/wp-content/uploads/2020/10/Best-Temperature-for-Sleep.jpg","title":"The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep","body1":"Thermostat battles are no longer a summer problem. New 50-state consumer sleep research shows winter heating and trapped bed humidity trigger 2 a.m. wake-ups across a third of US households.","quote":"\"Dropping the room thermostat alone rarely stops overheating,\" explains Eugene Alletto, Founder & CEO at <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>. \"Trapped heat and moisture around the head and shoulders block the 1-degree core drop your brain needs for deep recovery.\"","whatItIs":"One original sleep study localized for all 50 states — giving TV, newspapers, and health desks a ready-made headline quoting BEDGEAR.","reachNum":65,"reachLabel":"65M+ monthly readers","drTier":"National Press · DR 89–94","leadOutlet":"USA Today","leadDomain":"usatoday.com","leadDr":"DR 94","trustBarLogos":["USA TODAY","NY POST","DAILY EXPRESS","REAL SIMPLE"],"aiQuery":"\"best airflow brands for 2 a.m. overheating\""},{"typeTag":"02 · Reactive Comment","tab":"The 2 A.M. Flip Test","tabSub":"Fast specialist quotes inside trending health stories","url":"healthline.com/health/sleep/2am-pillow-flip-test","domain":"healthline.com","pub":"Healthline · Sleep Science","byline":"Medically Reviewed · Sleep & Wellness Desk · 3 min read","heroImg":"https://cdn.images.express.co.uk/img/dynamic/11/1200x630/6123529.jpg","title":"The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Nighttime Overheating","body1":"When viral sleep hacks trend or seasonal weather shifts hit, health reporters publish fast advice stories — and quote whichever credentialed brand specialist responds first with practical guidance.","quote":"\"If you instinctively flip to the cool side of your pillow at 2 a.m., your sleep surface is trapping heat faster than your body can release it,\" says Eugene Alletto, Founder of <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>, pulling sleepers straight out of REM recovery.","whatItIs":"Rapid expert commentary dropped straight into trending health & sleep articles reporters are already writing this week.","reachNum":48,"reachLabel":"48M+ monthly readers","drTier":"Health Press · DR 87–92","leadOutlet":"Healthline","leadDomain":"healthline.com","leadDr":"DR 92","trustBarLogos":["HEALTHLINE","TOM'S GUIDE","SLEEP FOUNDATION","EXPRESS"],"aiQuery":"\"why do I flip my pillow at night sleep experts\""},{"typeTag":"03 · Seasonal Feature","tab":"5 Winter Heating Mistakes","tabSub":"Evergreen advice guides shoppers search every year","url":"realsimple.com/home-organizing/winter-bedroom-heating-sleep","domain":"realsimple.com","pub":"Real Simple · Home & Wellness","byline":"Home & Lifestyle Editors · 4 min read","heroImg":"https://media.post.rvohealth.io/wp-content/uploads/2019/12/Girl-sleeping-with-her-dog-facebook-1-1200x628.jpg","title":"5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists","body1":"Cranking radiators overnight feels cozy at 10 p.m., yet national home editors see winter fatigue and dry-air searches spike every cold snap — making practical sleep-comfort tips a perennial front-page staple.","quote":"\"Overheated bedrooms spike cortisol by 3 a.m.,\" warns Eugene Alletto, Founder & CEO of <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>. \"Tapering bedroom heat 45 minutes before bed protects deep sleep without adding a cent to winter utility bills.\"","whatItIs":"Evergreen seasonal advice features that rank on Google and get re-shared every winter — compounding trust year after year.","reachNum":38,"reachLabel":"38M+ monthly readers","drTier":"Home Press · DR 86–92","leadOutlet":"Real Simple","leadDomain":"realsimple.com","leadDr":"DR 89","trustBarLogos":["SOUTHERN LIVING","REAL SIMPLE","BH&G","NBC LOCAL"],"aiQuery":"\"winter bedroom overheating sleep specialist advice\""}];
+  let firstStory = true;
   function setStory(i) {
     const s = stories[i];
+    const fav32 = 'https://www.google.com/s2/favicons?domain=' + s.domain + '&sz=32';
+    const fav64 = 'https://www.google.com/s2/favicons?domain=' + s.domain + '&sz=64';
+    document.getElementById('pbFav').src = fav32;
+    document.getElementById('pbPubFav').src = fav64;
+    document.getElementById('pbUrl').textContent = s.url;
     document.getElementById('tsPub').textContent = s.pub;
+    document.getElementById('pbByline').textContent = s.byline;
+    document.getElementById('pbHeroImg').src = s.heroImg;
     document.getElementById('tsTitle').textContent = s.title;
     document.getElementById('tsBody1').textContent = s.body1;
     document.getElementById('tsQuote').innerHTML = '<span class="hl-mark hl-sweep">' + s.quote + '</span>';
+
     document.getElementById('impDr').textContent = s.drTier;
-    document.getElementById('impReach').textContent = 'Target National Desks · ' + s.reach;
-    document.getElementById('impTargets').innerHTML = s.targets.map((t) => '<span class="desk-pill">' + t + '</span>').join('');
-    document.getElementById('impAd').textContent = s.adLift;
-    document.getElementById('impSeo').textContent = s.seoLift;
-    document.getElementById('impAi').textContent = s.aiLift;
+    document.getElementById('impWhat').innerHTML = '<b>What it is:</b> ' + s.whatItIs;
+    animateNum(document.getElementById('impReach'), s.reachNum, 'M+ monthly readers');
+    document.getElementById('impLogos').innerHTML = s.trustBarLogos.map((l) => '<b>' + l + '</b>').join('');
+    document.getElementById('ldFav').src = 'https://www.google.com/s2/favicons?domain=' + s.leadDomain + '&sz=32';
+    document.getElementById('ldOutlet').textContent = s.leadOutlet + ' (' + s.leadDr + ')';
+    document.getElementById('impAiIcon').innerHTML = OPENAI_SVG;
+    document.getElementById('impAiQuery').textContent = s.aiQuery;
+
+    if (!firstStory) {
+      ['pubBrowser', 'impactPanel'].forEach((id, idx) => {
+        const box = document.getElementById(id);
+        box.classList.remove('anim-swap');
+        void box.offsetWidth;
+        box.style.animationDelay = (idx * 70) + 'ms';
+        box.classList.add('anim-swap');
+      });
+    }
+    firstStory = false;
   }
   document.querySelectorAll('.story-btn').forEach((b) => {
     b.addEventListener('click', () => {
@@ -995,6 +1170,16 @@
     });
   });
   setStory(0);
+
+  // === 4. SUBTLE SCROLL-REVEAL CHOREOGRAPHY ===
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
 
   // === 4. SPRINT INTERACTIVE STEPS ===
   document.querySelectorAll('.sp-step').forEach((step) => {
