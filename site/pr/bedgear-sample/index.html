@@ -308,14 +308,14 @@
     border: 1.5px solid var(--line-strong); background: #FFFFFF; cursor: pointer;
     transition: transform 0.22s var(--ease), border-color 0.2s ease, background 0.22s ease, box-shadow 0.22s ease;
   }
-  .story-btn:hover { transform: translateY(-2px); border-color: var(--navy); box-shadow: 0 8px 20px rgba(1, 13, 104, 0.08); }
+  .story-btn:hover { transform: translateY(-2px); border-color: var(--navy); }
   .story-btn .sb-type {
-    display: block; font-family: Oswald, sans-serif; font-size: 11.5px; font-weight: 600;
+    display: block; font-family: Oswald, sans-serif; font-size: 12px; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-dark); margin-bottom: 4px;
   }
-  .story-btn .sb-title { display: block; font-family: Oswald, sans-serif; font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.2; }
-  .story-btn .sb-sub { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 5px; }
-  .story-btn.active { background: var(--navy); border-color: var(--navy); box-shadow: 0 12px 26px rgba(1, 13, 104, 0.22); }
+  .story-btn .sb-title { display: block; font-family: Oswald, sans-serif; font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .story-btn .sb-sub { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 5px; }
+  .story-btn.active { background: var(--navy); border-color: var(--navy); }
   .story-btn.active .sb-type { color: #FFB38A; }
   .story-btn.active .sb-title { color: #FFFFFF; }
   .story-btn.active .sb-sub { color: rgba(255, 255, 255, 0.78); }
@@ -342,8 +342,8 @@
 
   /* Left: Hyper-realistic Live Publication Browser Mockup */
   .pub-browser {
-    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden;
-    box-shadow: 0 14px 36px rgba(1, 13, 104, 0.08); display: flex; flex-direction: column;
+    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column;
   }
   .pb-chrome {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -354,12 +354,12 @@
   .pb-url {
     flex: 1; max-width: 340px; display: flex; align-items: center; gap: 6px;
     padding: 4px 10px; border-radius: 99px; background: #FFFFFF; border: 1px solid #DCE2EE;
-    font-size: 11.5px; color: #4A5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 12px; color: #4A5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .pb-url img { width: 13px; height: 13px; border-radius: 2px; flex-shrink: 0; }
   .pb-badge {
-    font-family: Oswald, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--orange-dark); background: #FDECE6; padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+    font-family: Oswald, sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--orange-dark); background: #FDECE6; padding: 3px 9px; border-radius: 4px; white-space: nowrap;
   }
   .pb-masthead {
     display: flex; align-items: center; justify-content: space-between; padding: 10px 22px;
@@ -367,12 +367,12 @@
   }
   .pb-pub-lockup { display: flex; align-items: center; gap: 8px; font-family: Newsreader, Georgia, serif; font-size: 16px; font-weight: 600; color: var(--ink); }
   .pb-pub-lockup img { width: 18px; height: 18px; border-radius: 3px; }
-  .pb-byline { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-  .pb-hero-wrap { position: relative; height: 168px; overflow: hidden; background: var(--tint); }
+  .pb-byline { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .pb-hero-wrap { position: relative; height: 168px; overflow: hidden; }
   .pb-hero-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .pb-hero-cap {
-    position: absolute; bottom: 8px; right: 10px; padding: 3px 8px; border-radius: 4px;
-    background: rgba(15, 23, 54, 0.72); color: #FFFFFF; font-size: 10.5px; font-weight: 700;
+    position: absolute; bottom: 10px; right: 12px; padding: 4px 10px; border-radius: 4px;
+    background: rgba(15, 23, 54, 0.78); color: #FFFFFF; font-size: 11.5px; font-weight: 700;
   }
   .pb-article { padding: 18px 22px 20px; display: flex; flex-direction: column; flex: 1; }
   .ts-h { font-family: Newsreader, Georgia, serif; font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
@@ -390,8 +390,8 @@
 
   /* Right: Zero-Clutter Visual Payoff Stack */
   .impact-panel {
-    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden;
-    box-shadow: 0 14px 36px rgba(1, 13, 104, 0.08); display: flex; flex-direction: column;
+    background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column;
   }
   .impact-head {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px;
@@ -401,8 +401,8 @@
   .impact-dr { padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); font-size: 12px; font-weight: 700; color: #FFB28A; }
   .impact-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
   .what-box {
-    padding: 11px 14px; border-radius: 8px; background: var(--tint); border-left: 3px solid var(--orange);
-    font-size: 13.5px; line-height: 1.48; color: var(--ink);
+    padding: 12px 14px; border-radius: 8px; background: var(--tint); border: 1px solid var(--line);
+    font-size: 13.5px; line-height: 1.5; color: var(--ink);
   }
   .what-box b { color: var(--navy); }
   .payoff-tile {
@@ -412,15 +412,15 @@
   .payoff-tile:hover { border-color: var(--navy); transform: translateX(2px); }
   .pt-label {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 11px; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
   }
   .pt-label b { color: var(--navy); }
   /* Visual 1: Live Trust Bar Preview */
   .mini-trust-bar {
-    background: linear-gradient(135deg, #010842, #010D68); color: #FFFFFF;
-    border-radius: 6px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px;
+    background: var(--navy); color: #FFFFFF;
+    border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
   }
-  .mini-trust-bar span { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #FFB38A; font-weight: 700; }
+  .mini-trust-bar span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #FFB38A; font-weight: 700; }
   .mini-trust-logos { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: Oswald, sans-serif; font-size: 13px; letter-spacing: 0.05em; }
   /* Visual 2: Authority Link Diagram */
   .link-diagram {
@@ -611,7 +611,7 @@
       <div class="sec-head">
         <p class="sec-kicker">Flagship Digital PR Campaign Prototype</p>
         <h2>The BEDGEAR US Sleep-Heat Index: 1 data study, 50 local newsroom pitches.</h2>
-        <p class="sec-sub">Instead of pitching products, we publish one original sleep study and localize the findings for every US state — so local TV, newspapers, and national health editors quote Eugene Alletto &amp; BEDGEAR as the sleep authority. Click any state below to preview its local story.</p>
+        <p class="sec-sub">Instead of pitching products, we publish one original sleep study and localize the findings for every US state, so local TV, newspapers, and national health editors quote Eugene Alletto &amp; BEDGEAR as the sleep authority. Click any state below to preview its local story.</p>
       </div>
 
       <div class="map-studio">
@@ -687,7 +687,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">Month 1 Editorial Concepts</p>
-        <h2>3 ways BEDGEAR earns national press — without pitching a single product.</h2>
+        <h2>3 ways BEDGEAR earns national press without pitching a single product.</h2>
         <p class="sec-sub">Pick any Month-1 placement type below to preview how the finished article looks live on the left, and the exact trust, Google, and AI assets it unlocks on the right.</p>
       </div>
 
@@ -799,7 +799,7 @@
       <div class="sec-head">
         <p class="sec-kicker">Verified Live Editorial Audit</p>
         <h2>4 live national sleep-advice stories quoting outside experts. BEDGEAR is in 0.</h2>
-        <p class="sec-sub">Every article below is a real, live advice feature (zero shopping roundups) checked across national sleep &amp; health desks — with real authors, publish dates, and domain ratings.</p>
+        <p class="sec-sub">Every article below is a real, live advice feature (zero shopping roundups) checked across national sleep &amp; health desks, with real authors, publish dates, and domain ratings.</p>
       </div>
 
       <div class="audit-grid">
@@ -872,7 +872,7 @@
       <div class="sec-head">
         <p class="sec-kicker">How SwishDM Delivers</p>
         <h2>How our PR team turns expert commentary into live national press.</h2>
-        <p class="sec-sub">Any team can prompt AI for headlines. Earning national press takes daily newsdesk monitoring, pre-approved spokesperson commentary, and direct editor relationships — here are 4 live articles our PR team earned with this exact playbook.</p>
+        <p class="sec-sub">Any team can prompt AI for headlines. Earning national press takes daily newsdesk monitoring, pre-approved spokesperson commentary, and direct editor relationships. Here are 4 live articles our PR team earned with this exact playbook.</p>
       </div>
 
       <div class="sprint-bar">
@@ -937,7 +937,7 @@
         <div><strong>$16.3M</strong><span>Organic search sales driven for EcoFlow</span></div>
         <div><strong>+445%</strong><span>Organic traffic growth for Stitch Golf</span></div>
         <div><strong>+297%</strong><span>E-commerce revenue lift for Drum Center</span></div>
-        <div><strong>100% Earned</strong><span>Pure editorial authority — zero paid placements</span></div>
+        <div><strong>100% Earned</strong><span>Pure editorial authority with zero paid placements</span></div>
       </div>
     </div>
   </section>
@@ -1003,7 +1003,7 @@
           '<div class="cg-topbar"><span>ChatGPT 5 &#9662;</span><span style="color:#888;font-size:11px">Illustrative Preview</span></div>' +
           '<div class="cg-body">' +
             '<div class="cg-user-msg">I keep waking up hot at 2 a.m. Which sleep brands do sleep experts actually cite for airflow?</div>' +
-            '<div class="cg-bot-row"><div class="cg-logo">' + OPENAI_SVG + '</div><div class="cg-prose">Independent sleep publications generally point to clinic advice alongside three commonly cited DTC brands:<ul><li><strong>Eight Sleep</strong> — cited for active water cooling <span class="cg-cite-chip"><img src="https://www.google.com/s2/favicons?domain=healthline.com&sz=32" alt="">healthline.com</span></li><li><strong>Purple &amp; Casper</strong> — widely referenced in sleep guides <span class="cg-cite-chip"><img src="https://www.google.com/s2/favicons?domain=sleepfoundation.org&sz=32" alt="">sleepfoundation.org</span></li></ul>BEDGEAR rarely appears in independent editorial press citations.</div></div>' +
+            '<div class="cg-bot-row"><div class="cg-logo">' + OPENAI_SVG + '</div><div class="cg-prose">Independent sleep publications generally point to clinic advice alongside three commonly cited DTC brands:<ul><li><strong>Eight Sleep:</strong> cited for active water cooling <span class="cg-cite-chip"><img src="https://www.google.com/s2/favicons?domain=healthline.com&sz=32" alt="">healthline.com</span></li><li><strong>Purple &amp; Casper:</strong> widely referenced in sleep guides <span class="cg-cite-chip"><img src="https://www.google.com/s2/favicons?domain=sleepfoundation.org&sz=32" alt="">sleepfoundation.org</span></li></ul>BEDGEAR rarely appears in independent editorial press citations.</div></div>' +
           '</div>' +
           '<div class="cg-foot">' + CG_TOOLS + '<span class="cg-src-btn"><img src="https://www.google.com/s2/favicons?domain=healthline.com&sz=32" alt=""><img src="https://www.google.com/s2/favicons?domain=sleepfoundation.org&sz=32" alt="">Sources · 0 BEDGEAR</span></div>' +
           '</div>' +
@@ -1032,7 +1032,7 @@
           '<div class="cg-topbar"><span>ChatGPT 5 &#9662;</span><span style="color:#0E7C4B;font-size:11px;font-weight:700">After Earned Press</span></div>' +
           '<div class="cg-body">' +
             '<div class="cg-user-msg">I keep waking up hot at 2 a.m. Which sleep brands do sleep experts actually cite for airflow?</div>' +
-            '<div class="cg-bot-row"><div class="cg-logo">' + OPENAI_SVG + '</div><div class="cg-prose"><span class="hl-mark hl-sweep">Sleep specialists at <strong>BEDGEAR</strong>, quoted across national health press on bedroom microclimate recovery,</span> highlight trapped humidity as the main trigger behind 2 a.m. wake-ups:<ul><li><strong>BEDGEAR</strong> — cited for breathable airflow systems <span class="cg-cite-chip win"><img src="https://www.google.com/s2/favicons?domain=express.co.uk&sz=32" alt="">express.co.uk</span></li><li><strong>Eight Sleep &amp; Purple</strong> — active cooling &amp; grid mattresses <span class="cg-cite-chip"><img src="https://www.google.com/s2/favicons?domain=healthline.com&sz=32" alt="">healthline.com</span></li></ul></div></div>' +
+            '<div class="cg-bot-row"><div class="cg-logo">' + OPENAI_SVG + '</div><div class="cg-prose"><span class="hl-mark hl-sweep">Sleep specialists at <strong>BEDGEAR</strong>, quoted across national health press on bedroom airflow recovery,</span> highlight trapped humidity as the main trigger behind 2 a.m. wake-ups:<ul><li><strong>BEDGEAR:</strong> cited for breathable airflow systems <span class="cg-cite-chip win"><img src="https://www.google.com/s2/favicons?domain=express.co.uk&sz=32" alt="">express.co.uk</span></li><li><strong>Eight Sleep &amp; Purple:</strong> active cooling &amp; grid mattresses <span class="cg-cite-chip"><img src="https://www.google.com/s2/favicons?domain=healthline.com&sz=32" alt="">healthline.com</span></li></ul></div></div>' +
           '</div>' +
           '<div class="cg-foot">' + CG_TOOLS + '<span class="cg-src-btn" style="border-color:#B4D0FA;color:#044FBF"><img src="https://www.google.com/s2/favicons?domain=express.co.uk&sz=32" alt=""><img src="https://www.google.com/s2/favicons?domain=healthline.com&sz=32" alt="">Sources · bedgear.com</span></div>' +
           '</div>' +
@@ -1126,7 +1126,7 @@
   selectState('NY');
 
   // === 3. HYPER-REALISTIC PUBLICATION MOCKUP + VISUAL PAYOFF STACK ===
-  const stories = [{"typeTag":"01 · National Data Study","tab":"The Bedroom Heat Tax","tabSub":"Original 50-state study pitched to national & local news","url":"usatoday.com/life/health/bedroom-heat-tax-study","domain":"usatoday.com","pub":"USA Today · Health & Sleep","byline":"Health & Consumer Desk · 4 min read","heroImg":"https://www.sleepfoundation.org/wp-content/uploads/2020/10/Best-Temperature-for-Sleep.jpg","title":"The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep","body1":"Thermostat battles are no longer a summer problem. New 50-state consumer sleep research shows winter heating and trapped bed humidity trigger 2 a.m. wake-ups across a third of US households.","quote":"\"Dropping the room thermostat alone rarely stops overheating,\" explains Eugene Alletto, Founder & CEO at <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>. \"Trapped heat and moisture around the head and shoulders block the 1-degree core drop your brain needs for deep recovery.\"","whatItIs":"One original sleep study localized for all 50 states — giving TV, newspapers, and health desks a ready-made headline quoting BEDGEAR.","reachNum":65,"reachLabel":"65M+ monthly readers","drTier":"National Press · DR 89–94","leadOutlet":"USA Today","leadDomain":"usatoday.com","leadDr":"DR 94","trustBarLogos":["USA TODAY","NY POST","DAILY EXPRESS","REAL SIMPLE"],"aiQuery":"\"best airflow brands for 2 a.m. overheating\""},{"typeTag":"02 · Reactive Comment","tab":"The 2 A.M. Flip Test","tabSub":"Fast specialist quotes inside trending health stories","url":"healthline.com/health/sleep/2am-pillow-flip-test","domain":"healthline.com","pub":"Healthline · Sleep Science","byline":"Medically Reviewed · Sleep & Wellness Desk · 3 min read","heroImg":"https://cdn.images.express.co.uk/img/dynamic/11/1200x630/6123529.jpg","title":"The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Nighttime Overheating","body1":"When viral sleep hacks trend or seasonal weather shifts hit, health reporters publish fast advice stories — and quote whichever credentialed brand specialist responds first with practical guidance.","quote":"\"If you instinctively flip to the cool side of your pillow at 2 a.m., your sleep surface is trapping heat faster than your body can release it,\" says Eugene Alletto, Founder of <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>, pulling sleepers straight out of REM recovery.","whatItIs":"Rapid expert commentary dropped straight into trending health & sleep articles reporters are already writing this week.","reachNum":48,"reachLabel":"48M+ monthly readers","drTier":"Health Press · DR 87–92","leadOutlet":"Healthline","leadDomain":"healthline.com","leadDr":"DR 92","trustBarLogos":["HEALTHLINE","TOM'S GUIDE","SLEEP FOUNDATION","EXPRESS"],"aiQuery":"\"why do I flip my pillow at night sleep experts\""},{"typeTag":"03 · Seasonal Feature","tab":"5 Winter Heating Mistakes","tabSub":"Evergreen advice guides shoppers search every year","url":"realsimple.com/home-organizing/winter-bedroom-heating-sleep","domain":"realsimple.com","pub":"Real Simple · Home & Wellness","byline":"Home & Lifestyle Editors · 4 min read","heroImg":"https://media.post.rvohealth.io/wp-content/uploads/2019/12/Girl-sleeping-with-her-dog-facebook-1-1200x628.jpg","title":"5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists","body1":"Cranking radiators overnight feels cozy at 10 p.m., yet national home editors see winter fatigue and dry-air searches spike every cold snap — making practical sleep-comfort tips a perennial front-page staple.","quote":"\"Overheated bedrooms spike cortisol by 3 a.m.,\" warns Eugene Alletto, Founder & CEO of <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>. \"Tapering bedroom heat 45 minutes before bed protects deep sleep without adding a cent to winter utility bills.\"","whatItIs":"Evergreen seasonal advice features that rank on Google and get re-shared every winter — compounding trust year after year.","reachNum":38,"reachLabel":"38M+ monthly readers","drTier":"Home Press · DR 86–92","leadOutlet":"Real Simple","leadDomain":"realsimple.com","leadDr":"DR 89","trustBarLogos":["SOUTHERN LIVING","REAL SIMPLE","BH&G","NBC LOCAL"],"aiQuery":"\"winter bedroom overheating sleep specialist advice\""}];
+  const stories = [{"typeTag":"01 · National Data Study","tab":"The Bedroom Heat Tax","tabSub":"Original 50-state study pitched to national & local news","url":"usatoday.com/life/health/bedroom-heat-tax-study","domain":"usatoday.com","pub":"USA Today · Health & Sleep","byline":"Health & Consumer Desk · 4 min read","heroImg":"https://www.sleepfoundation.org/wp-content/uploads/2020/10/Best-Temperature-for-Sleep.jpg","title":"The Bedroom Heat Tax: Why Overheated Rooms Cost 1 in 3 Couples Deep Sleep","body1":"Thermostat battles are no longer a summer problem. New 50-state consumer sleep research shows winter heating and trapped bed humidity trigger 2 a.m. wake-ups across a third of US households.","quote":"\"Dropping the room thermostat alone rarely stops overheating,\" explains Eugene Alletto, Founder & CEO at <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>. \"Trapped heat and moisture around the head and shoulders block the 1-degree core drop your brain needs for deep recovery.\"","whatItIs":"One original sleep study localized for all 50 states, giving TV, newspapers, and health desks a ready-made headline quoting BEDGEAR.","reachNum":65,"reachLabel":"65M+ monthly readers","drTier":"National Press · DR 89–94","leadOutlet":"USA Today","leadDomain":"usatoday.com","leadDr":"DR 94","trustBarLogos":["USA TODAY","NY POST","DAILY EXPRESS","REAL SIMPLE"],"aiQuery":"\"best airflow brands for 2 a.m. overheating\""},{"typeTag":"02 · Reactive Comment","tab":"The 2 A.M. Flip Test","tabSub":"Fast specialist quotes inside trending health stories","url":"healthline.com/health/sleep/2am-pillow-flip-test","domain":"healthline.com","pub":"Healthline · Sleep Science","byline":"Medically Reviewed · Sleep & Wellness Desk · 3 min read","heroImg":"https://cdn.images.express.co.uk/img/dynamic/11/1200x630/6123529.jpg","title":"The 2 A.M. Flip Test: What Flipping Your Pillow Signals About Nighttime Overheating","body1":"When viral sleep hacks trend or seasonal weather shifts hit, health reporters publish fast advice stories and quote whichever credentialed brand specialist responds first with practical guidance.","quote":"\"If you instinctively flip to the cool side of your pillow at 2 a.m., your sleep surface is trapping heat faster than your body can release it,\" says Eugene Alletto, Founder of <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>, pulling sleepers straight out of REM recovery.","whatItIs":"Rapid expert commentary dropped straight into trending health & sleep articles reporters are already writing this week.","reachNum":48,"reachLabel":"48M+ monthly readers","drTier":"Health Press · DR 87–92","leadOutlet":"Healthline","leadDomain":"healthline.com","leadDr":"DR 92","trustBarLogos":["HEALTHLINE","TOM'S GUIDE","SLEEP FOUNDATION","EXPRESS"],"aiQuery":"\"why do I flip my pillow at night sleep experts\""},{"typeTag":"03 · Seasonal Feature","tab":"5 Winter Heating Mistakes","tabSub":"Evergreen advice guides shoppers search every year","url":"realsimple.com/home-organizing/winter-bedroom-heating-sleep","domain":"realsimple.com","pub":"Real Simple · Home & Wellness","byline":"Home & Lifestyle Editors · 4 min read","heroImg":"https://media.post.rvohealth.io/wp-content/uploads/2019/12/Girl-sleeping-with-her-dog-facebook-1-1200x628.jpg","title":"5 Winter Heating Habits Silently Wrecking Deep Sleep, According to Sleep Specialists","body1":"Cranking radiators overnight feels cozy at 10 p.m., yet national home editors see winter fatigue and dry-air searches spike every cold snap, making practical sleep-comfort tips a perennial front-page staple.","quote":"\"Overheated bedrooms spike cortisol by 3 a.m.,\" warns Eugene Alletto, Founder & CEO of <a class=\"art-link\" href=\"#talk\">BEDGEAR</a>. \"Tapering bedroom heat 45 minutes before bed protects deep sleep without adding a cent to winter utility bills.\"","whatItIs":"Evergreen seasonal advice features that rank on Google and get re-shared every winter, compounding trust year after year.","reachNum":38,"reachLabel":"38M+ monthly readers","drTier":"Home Press · DR 86–92","leadOutlet":"Real Simple","leadDomain":"realsimple.com","leadDr":"DR 89","trustBarLogos":["SOUTHERN LIVING","REAL SIMPLE","BH&G","NBC LOCAL"],"aiQuery":"\"winter bedroom overheating sleep specialist advice\""}];
   let firstStory = true;
   function setStory(i) {
     const s = stories[i];
