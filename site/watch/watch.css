@@ -1,0 +1,38 @@
+:root { background:#faf7f0; color:#010d68; font: 16px/1.5 Lato, system-ui, sans-serif }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 }
+main { width:min(1160px, calc(100% - 64px)); margin:0 auto; padding:clamp(18px, 4vh, 42px) 0 }
+header, a, span { display:flex; align-items:center }
+header { justify-content:space-between; gap:20px }
+img { width:clamp(110px, 13vw, 150px); height:auto }
+a { gap:9px; min-height:44px; padding:8px 18px; border-radius:32px; text-decoration:none; font-size:15px; font-weight:650; color:#010d68; border:1px solid }
+a:hover { background:#eaf0ff }
+h1 { font:700 clamp(24px, 3.3vw, 38px)/1.15 Lato, system-ui, sans-serif; letter-spacing:-.035em; margin:clamp(20px, 4vh, 44px) 0 20px; text-wrap:balance }
+p { max-width:44ch; color:#524c49 }
+#player { position:relative; background:#080c20; aspect-ratio:16/9; border-radius:18px; box-shadow:0 10px 30px #010d6814 }
+video { display:block; width:100%; height:100%; border-radius:inherit }
+button { position:absolute; inset:0; width:100%; height:100%; background:transparent; color:white; cursor:pointer; border:0; font:inherit; padding:0; border-radius:inherit; touch-action:manipulation }
+span { position:absolute; bottom:6%; left:4%; gap:11px; padding:15px 24px; border-radius:30px; font-weight:700; background:#0959d2; white-space:nowrap; box-shadow:0 3px 18px #010d683d }
+small { font-size:.9em; font-weight:500; color:#eaf0ff; font-variant-numeric:tabular-nums }
+button:hover span { background:#010d68 }
+:focus-visible { outline:3px solid #0a5fdf; outline-offset:5px }
+@media(min-width:761px) {
+  main { max-width:max(650px, calc((100svh - 142px - 12svh) * 16 / 9)) }
+}
+@media(max-width:760px) {
+  main { width:calc(100% - 32px); padding:18px 0 }
+  a { padding:8px 14px; font-size:14px }
+  h1 { margin:32px 0 18px; max-width:25ch; font-size:clamp(26px, 6.9vw, 32px) }
+  #player { border-radius:10px }
+  span b { display:none }
+  span { bottom:7%; gap:8px; padding:12px 16px; font-size:14px }
+}
+@media(orientation:landscape) and (max-height:510px) {
+  main { width:min(100%, 177.77svh); max-width:none; padding:0 }
+  #player { border-radius:0 }
+  main:has(#player:not([hidden])) { display:flex; flex-direction:column }
+  #player { order:-1 }
+  header { padding:15px 16px 0 }
+  h1 { margin:12px 16px 16px }
+}
